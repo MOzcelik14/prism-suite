@@ -176,3 +176,6 @@ recent-remove = Remove
 recent-clear-all = Clear All
 recent-missing-file = File not found on disk
 recent-app-not-installed = { $app } is not installed yet
+settings-disk-usage = Installed Apps Disk Usage
+settings-clear-cache = Clear Cache
+msg-cache-cleared = Cache cleared ({ $size } freed)

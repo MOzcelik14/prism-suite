@@ -477,4 +477,13 @@ mod tests {
         assert!(parse_args(["list", "--bogus"]).is_err());
         assert!(parse_args(["unknown-cmd"]).is_err());
     }
+
+    #[test]
+    fn test_calver_comparison_in_cli_update() {
+        let old = Version::parse("1.2.3").unwrap();
+        let calver_0 = Version::parse("2026.11.0").unwrap();
+        let calver_3 = Version::parse("2026.11.3").unwrap();
+        assert!(calver_0 > old);
+        assert!(calver_3 > calver_0);
+    }
 }

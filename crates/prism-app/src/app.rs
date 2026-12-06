@@ -131,6 +131,7 @@ pub struct PrismApp {
     pub(crate) dismissed_launcher_update: bool,
     pub(crate) discovered_releases: Vec<(String, ReleaseInfo)>,
     pub(crate) custom_dir_input: String,
+    pub(crate) installed_disk_bytes: u64,
     pub(crate) shared_prefs: SharedPreferences,
     logo_textures: HashMap<u32, egui::TextureHandle>,
     pub(crate) app_textures: HashMap<AppId, egui::TextureHandle>,
@@ -181,6 +182,7 @@ impl PrismApp {
             .as_ref()
             .map(|p| p.display().to_string())
             .unwrap_or_default();
+        let installed_disk_bytes = install_mgr.total_installed_size_bytes(&catalog);
 
         let mut app = Self {
             catalog,
@@ -209,6 +211,7 @@ impl PrismApp {
             dismissed_launcher_update: false,
             discovered_releases: Vec::new(),
             custom_dir_input,
+            installed_disk_bytes,
             shared_prefs,
             logo_textures: HashMap::new(),
             app_textures: HashMap::new(),
@@ -394,6 +397,30 @@ impl PrismApp {
     pub fn clear_recent_projects(&mut self) {
         self.shared_prefs.clear_recent_projects();
         let _ = self.shared_prefs.save();
+    }
+
+    /// Recomputes total disk usage across installed applications.
+    pub fn refresh_disk_usage(&mut self) {
+        self.installed_disk_bytes = self.install_mgr.total_installed_size_bytes(&self.catalog);
+    }
+
+    /// Clears old rollback version directories and cached release manifests, returning freed bytes.
+    pub fn clear_storage_cache(&mut self) -> u64 {
+        let freed = self
+            .install_mgr
+            .clear_rollback_cache(&self.catalog)
+            .unwrap_or(0);
+        let _ = prism_net::ReleaseCache::clear_all();
+        for app in self.catalog.all() {
+            if let Some(AppInstallState::Installed {
+                previous_version, ..
+            }) = self.states.get_mut(&app.id)
+            {
+                *previous_version = None;
+            }
+        }
+        self.refresh_disk_usage();
+        freed
     }
 
     /// Triggers the full verified download, verify, extract, and atomic install flow.

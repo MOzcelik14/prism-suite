@@ -118,6 +118,18 @@ fn install_linux_desktop_file(app: &AppEntry, binary_path: &Path) -> Result<(), 
         _ => "Utility;",
     };
 
+    let exec_escaped = binary_path
+        .to_string_lossy()
+        .replace(['\n', '\r', '\0'], "")
+        .replace('\\', "\\\\")
+        .replace('"', "\\\"");
+    let work_escaped = working_dir
+        .to_string_lossy()
+        .replace(['\n', '\r', '\0'], "");
+    let icon_escaped = hicolor_icon
+        .to_string_lossy()
+        .replace(['\n', '\r', '\0'], "");
+
     let content = format!(
         "[Desktop Entry]\n\
          Type=Application\n\
@@ -132,13 +144,13 @@ fn install_linux_desktop_file(app: &AppEntry, binary_path: &Path) -> Result<(), 
          Categories={}\n\
          StartupNotify=true\n\
          StartupWMClass={}\n",
-        app.display_name,
-        app.category,
-        binary_path.display(),
-        working_dir.display(),
-        hicolor_icon.display(),
+        app.display_name.replace(['\n', '\r'], ""),
+        app.category.replace(['\n', '\r'], ""),
+        exec_escaped,
+        work_escaped,
+        icon_escaped,
         category_str,
-        app.primary_binary_name
+        app.primary_binary_name.replace(['\n', '\r'], "")
     );
 
     fs::write(&desktop_file_path, &content)?;
@@ -197,6 +209,15 @@ fn macos_app_bundle_path(app: &AppEntry) -> Result<PathBuf, DesktopError> {
 }
 
 #[cfg(target_os = "macos")]
+fn xml_escape(s: &str) -> String {
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&apos;")
+}
+
+#[cfg(target_os = "macos")]
 fn install_macos_app_bundle(app: &AppEntry, binary_path: &Path) -> Result<(), DesktopError> {
     use std::os::unix::fs::PermissionsExt;
 
@@ -206,32 +227,31 @@ fn install_macos_app_bundle(app: &AppEntry, binary_path: &Path) -> Result<(), De
 
     let exec_name = &app.primary_binary_name;
     let launcher_path = macos_dir.join(exec_name);
-    let quoted_bin = binary_path
-        .to_string_lossy()
-        .replace('\\', "\\\\")
-        .replace('"', "\\\"");
-    let script = format!("#!/bin/sh\nexec \"{quoted_bin}\" \"$@\"\n");
+    // Single-quote the binary path for /bin/sh so $, backticks, and spaces cannot expand.
+    let single_quoted_bin = format!("'{}'", binary_path.to_string_lossy().replace('\'', "'\\''"));
+    let script = format!("#!/bin/sh\nexec {single_quoted_bin} \"$@\"\n");
     fs::write(&launcher_path, script)?;
 
     let mut perms = fs::metadata(&launcher_path)?.permissions();
     perms.set_mode(0o755);
     fs::set_permissions(&launcher_path, perms)?;
 
-    let bundle_name = app.display_name.trim_end_matches('.');
+    let bundle_name = xml_escape(app.display_name.trim_end_matches('.'));
+    let exec_xml = xml_escape(exec_name);
+    let id_xml = xml_escape(app.id.as_str());
     let plist = format!(
         r#"<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleExecutable</key><string>{exec_name}</string>
-  <key>CFBundleIdentifier</key><string>com.mozcelik14.prism.{id}</string>
+  <key>CFBundleExecutable</key><string>{exec_xml}</string>
+  <key>CFBundleIdentifier</key><string>com.mozcelik14.prism.{id_xml}</string>
   <key>CFBundleName</key><string>{bundle_name}</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
-"#,
-        id = app.id.as_str()
+"#
     );
     fs::write(bundle_dir.join("Contents").join("Info.plist"), plist)?;
     Ok(())

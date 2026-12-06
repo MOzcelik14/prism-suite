@@ -10,7 +10,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use directories::ProjectDirs;
-use prism_core::catalog::AppEntry;
+use prism_core::catalog::{AppCatalog, AppEntry};
 use prism_core::error::PrismError;
 use prism_core::state::AppInstallState;
 use thiserror::Error;
@@ -432,6 +432,50 @@ impl InstallationManager {
         Ok(())
     }
 
+    /// Calculates total disk usage in bytes across all installed applications and rollback versions.
+    pub fn total_installed_size_bytes(&self, catalog: &AppCatalog) -> u64 {
+        catalog
+            .all()
+            .iter()
+            .filter_map(|app| self.app_dir(app).ok())
+            .filter(|dir| dir.exists())
+            .map(|dir| dir_size_bytes(&dir))
+            .sum()
+    }
+
+    /// Removes all rollback (non-current) version directories and `previous` links, returning freed bytes.
+    pub fn clear_rollback_cache(&self, catalog: &AppCatalog) -> Result<u64, InstallError> {
+        let mut freed = 0u64;
+        for app in catalog.all() {
+            let versions_dir = match self.versions_dir(app) {
+                Ok(d) if d.exists() => d,
+                _ => continue,
+            };
+            let current_target = self
+                .current_link_path(app)
+                .ok()
+                .and_then(|p| fs::read_link(p).ok());
+
+            if let Ok(entries) = fs::read_dir(&versions_dir) {
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if current_target.as_ref() == Some(&path) {
+                        continue;
+                    }
+                    if path.is_dir() {
+                        freed = freed.saturating_add(dir_size_bytes(&path));
+                        let _ = fs::remove_dir_all(&path);
+                    }
+                }
+            }
+
+            if let Ok(prev) = self.previous_link_path(app) {
+                let _ = remove_link_or_dir(&prev);
+            }
+        }
+        Ok(freed)
+    }
+
     /// Uninstalls an application from disk.
     pub fn uninstall(&self, app: &AppEntry, remove_user_data: bool) -> Result<(), InstallError> {
         // Remove desktop integration first
@@ -546,6 +590,27 @@ fn create_symlink(target: &Path, link: &Path) -> std::io::Result<()> {
     {
         std::os::windows::fs::symlink_dir(target, link)
     }
+}
+
+fn dir_size_bytes(path: &Path) -> u64 {
+    let mut total = 0u64;
+    let Ok(entries) = fs::read_dir(path) else {
+        return 0;
+    };
+    for entry in entries.flatten() {
+        let Ok(meta) = fs::symlink_metadata(entry.path()) else {
+            continue;
+        };
+        if meta.file_type().is_symlink() {
+            continue;
+        }
+        if meta.is_dir() {
+            total = total.saturating_add(dir_size_bytes(&entry.path()));
+        } else {
+            total = total.saturating_add(meta.len());
+        }
+    }
+    total
 }
 
 impl Default for InstallationManager {
