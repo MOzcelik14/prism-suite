@@ -180,7 +180,6 @@ fn extract_tar_gz_with_limits(
     let mut archive = tar::Archive::new(gz);
     let mut total_remaining = max_total_bytes;
     let mut entry_count = 0usize;
-    #[cfg(unix)]
     let norm_dest = normalize_path(destination_dir);
 
     for entry_res in archive.entries()? {
@@ -206,27 +205,27 @@ fn extract_tar_gz_with_limits(
                 path.display().to_string(),
             ));
         } else if entry_type.is_symlink() {
-            #[cfg(unix)]
-            {
-                if let Some(target) = entry.link_name()? {
-                    // Validate symlink does not escape destination_dir
-                    let symlink_dest = if target.is_absolute() {
-                        return Err(ArchiveError::AbsolutePath(target.display().to_string()));
-                    } else if let Some(parent) = outpath.parent() {
-                        parent.join(&target)
-                    } else {
-                        outpath.join(&target)
-                    };
+            if let Some(target) = entry.link_name()? {
+                // Validate symlink does not escape destination_dir on all platforms
+                let symlink_dest = if target.is_absolute() {
+                    return Err(ArchiveError::AbsolutePath(target.display().to_string()));
+                } else if let Some(parent) = outpath.parent() {
+                    parent.join(&target)
+                } else {
+                    outpath.join(&target)
+                };
 
-                    // Check normalized path against normalized destination
-                    let normalized = normalize_path(&symlink_dest);
-                    if !normalized.starts_with(&norm_dest) {
-                        return Err(ArchiveError::SymlinkEscape {
-                            target: target.display().to_string(),
-                            dest: destination_dir.display().to_string(),
-                        });
-                    }
+                // Check normalized path against normalized destination
+                let normalized = normalize_path(&symlink_dest);
+                if !normalized.starts_with(&norm_dest) {
+                    return Err(ArchiveError::SymlinkEscape {
+                        target: target.display().to_string(),
+                        dest: destination_dir.display().to_string(),
+                    });
+                }
 
+                #[cfg(unix)]
+                {
                     if let Some(parent) = outpath.parent() {
                         fs::create_dir_all(parent)?;
                     }
@@ -284,7 +283,6 @@ pub fn extract_archive(
     }
 }
 
-#[cfg(unix)]
 fn normalize_path(path: &Path) -> PathBuf {
     let mut normalized = PathBuf::new();
     for comp in path.components() {
