@@ -558,6 +558,20 @@ fn render_toggle_switch(ui: &mut Ui, checked: &mut bool) -> bool {
     changed
 }
 
+fn format_bytes(bytes: u64) -> String {
+    const MIB: f64 = 1024.0 * 1024.0;
+    const GIB: f64 = 1024.0 * MIB;
+    if bytes >= GIB as u64 {
+        format!("{:.2} GB", bytes as f64 / GIB)
+    } else if bytes >= 1024 * 1024 {
+        format!("{:.1} MB", bytes as f64 / MIB)
+    } else if bytes >= 1024 {
+        format!("{:.0} KB", bytes as f64 / 1024.0)
+    } else {
+        format!("{bytes} B")
+    }
+}
+
 fn segmented_pill(
     ui: &mut Ui,
     label: &str,
@@ -916,8 +930,52 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                         let _ = app.config.save();
                         app.install_mgr =
                             InstallationManager::new(app.config.custom_install_dir.clone());
+                        app.refresh_disk_usage();
                         app.set_temporary_status(app.i18n.text("msg-installed-success"));
                     }
+                });
+
+                ui.add_space(12.0_f32);
+                ui.separator();
+                ui.add_space(10.0_f32);
+
+                // Disk usage & clear rollback/manifest cache
+                ui.horizontal(|ui| {
+                    ui.vertical(|ui| {
+                        ui.label(
+                            RichText::new(app.i18n.text("settings-disk-usage"))
+                                .size(13.0_f32)
+                                .color(TEXT_PRIMARY),
+                        );
+                        ui.label(
+                            RichText::new(format_bytes(app.installed_disk_bytes))
+                                .size(11.5_f32)
+                                .monospace()
+                                .color(ACCENT_CYAN),
+                        );
+                    });
+
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        let clear_btn = Button::new(
+                            RichText::new(app.i18n.text("settings-clear-cache"))
+                                .size(12.0_f32)
+                                .color(TEXT_PRIMARY),
+                        )
+                        .fill(BG_SURFACE_ELEVATED)
+                        .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
+                        .rounding(Rounding::same(6.0))
+                        .min_size(vec2(110.0_f32, 30.0_f32));
+
+                        if ui.add(clear_btn).clicked() {
+                            let freed = app.clear_storage_cache();
+                            let msg = app.i18n.text_with_arg(
+                                "msg-cache-cleared",
+                                "size",
+                                &format_bytes(freed),
+                            );
+                            app.set_temporary_status(msg);
+                        }
+                    });
                 });
             });
 

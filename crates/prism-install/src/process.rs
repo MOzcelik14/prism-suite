@@ -50,6 +50,13 @@ pub fn launch_detached_with_args(
 /// Checks whether an application binary is currently running.
 pub fn is_binary_running(binary_name: &str, known_pid: Option<u32>) -> bool {
     let clean_bin = binary_name.trim();
+    if clean_bin.is_empty()
+        || clean_bin
+            .chars()
+            .any(|c| c.is_control() || matches!(c, '"' | '\'' | '/' | '\\'))
+    {
+        return false;
+    }
 
     #[cfg(target_os = "linux")]
     {

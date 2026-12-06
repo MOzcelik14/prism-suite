@@ -176,3 +176,6 @@ recent-remove = Kaldır
 recent-clear-all = Tümünü Temizle
 recent-missing-file = Dosya diskte bulunamadı
 recent-app-not-installed = { $app } henüz kurulu değil
+settings-disk-usage = Kurulu Uygulama Disk Kullanımı
+settings-clear-cache = Önbelleği Temizle
+msg-cache-cleared = Önbellek temizlendi ({ $size } açıldı)

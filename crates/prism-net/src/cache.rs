@@ -70,4 +70,15 @@ impl ReleaseCache {
     pub fn set(app_id: AppId, releases: Vec<GitHubRelease>) -> Result<(), std::io::Error> {
         Self::set_by_key(app_id.as_str(), releases)
     }
+
+    /// Removes all cached release manifests from disk.
+    pub fn clear_all() -> Result<(), std::io::Error> {
+        if let Some(proj) = ProjectDirs::from("com", "prism", "prism-suite") {
+            let releases_dir = proj.cache_dir().join("releases");
+            if releases_dir.exists() {
+                fs::remove_dir_all(releases_dir)?;
+            }
+        }
+        Ok(())
+    }
 }

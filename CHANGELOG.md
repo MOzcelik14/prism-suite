@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to **prisM. Suite** are documented in this file.
+
+## [v2026.11.1] - 2026-12-06
+
+### Security
+- **Archive extraction hardening** (`prism-install`): Added decompression-bomb limits (`MAX_ARCHIVE_ENTRIES = 10,000`, `MAX_ENTRY_BYTES = 512 MiB`, `MAX_TOTAL_BYTES = 2 GiB`) using bounded reads (`std::io::Read::take`). Replaced `ZipFile::mangled_name()` with `enclosed_name()` to reject zip-slip paths explicitly, normalized `destination_dir` in tar symlink checks, and rejected tar hardlinks, FIFOs, and device nodes.
+- **Desktop & process integration hardening** (`prism-install`): Switched macOS `.app` launcher wrapper generation to POSIX single-quoting and added XML escaping for `Info.plist`; sanitized newlines/control characters in Linux `.desktop` entries; rejected empty or control/quote/separator characters in `is_binary_running`.
+- **Network & manifest hardening** (`prism-net`): Enabled `https_only(true)`, connect/request timeouts (`15s` / `180s`), and redirect limits (`10`) on `NetworkClient`; added explicit `https://` validation and download/manifest size caps (`2 GiB` / `16 MiB`).
+
+### Added
+- **Storage disk usage & cache cleanup**: Added total installed applications disk usage display and a **Clear Cache** (**Önbelleği Temizle**) button under *Settings > Storage* to prune old rollback versions (preserving active `current` installations) and clear cached release manifests.
+- **Tests**: Added unit tests for zip-slip, decompression size limits, tar symlink/hardlink rejection, HTTPS URL validation, and CalVer (`2026.11.x`) SemVer ordering.
+
+## [v2026.11.0] - 2026-11-25
+
+### Changed
+- Adopted CalVer (`2026.11.0`) versioning across the workspace.

@@ -7,6 +7,7 @@ pub mod verify;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::time::Duration;
 
 use ed25519_dalek::VerifyingKey;
 use prism_core::catalog::{AppEntry, AppId};
@@ -88,6 +89,23 @@ pub fn parse_hex(hex_str: &str) -> Result<Vec<u8>, NetError> {
         .collect()
 }
 
+/// Maximum allowed download size for a single release archive (2 GiB).
+pub const MAX_DOWNLOAD_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+/// Maximum allowed size for text manifests (SHA256SUMS, signatures) (16 MiB).
+pub const MAX_TEXT_BYTES: usize = 16 * 1024 * 1024;
+
+/// Validates that a URL uses HTTPS before making a network request.
+pub fn validate_https_url(url: &str) -> Result<(), NetError> {
+    let trimmed = url.trim();
+    if !trimmed.starts_with("https://") {
+        return Err(NetError::Offline(format!(
+            "Refusing non-HTTPS URL: {}",
+            trimmed
+        )));
+    }
+    Ok(())
+}
+
 /// Network client for fetching releases and update manifests.
 #[derive(Clone)]
 pub struct NetworkClient {
@@ -97,6 +115,10 @@ pub struct NetworkClient {
 impl NetworkClient {
     pub fn new() -> Result<Self, NetError> {
         let client = reqwest::Client::builder()
+            .https_only(true)
+            .connect_timeout(Duration::from_secs(15))
+            .timeout(Duration::from_secs(180))
+            .redirect(reqwest::redirect::Policy::limited(10))
             .user_agent(concat!(
                 "prisM-Suite/",
                 env!("CARGO_PKG_VERSION"),
@@ -257,6 +279,7 @@ impl NetworkClient {
                 return Err(NetError::Cancelled);
             }
         }
+        validate_https_url(url)?;
 
         let mut response = self
             .client
@@ -267,8 +290,16 @@ impl NetworkClient {
             .error_for_status()?;
 
         let total_size = response.content_length();
+        if let Some(len) = total_size {
+            if len > MAX_DOWNLOAD_BYTES {
+                return Err(NetError::Offline(format!(
+                    "Remote file size ({len} bytes) exceeds maximum allowed limit ({MAX_DOWNLOAD_BYTES} bytes)"
+                )));
+            }
+        }
         let mut downloaded: u64 = 0;
-        let mut buffer = Vec::with_capacity(total_size.unwrap_or(1024 * 1024) as usize);
+        let initial_cap = total_size.unwrap_or(1024 * 1024).min(64 * 1024 * 1024) as usize;
+        let mut buffer = Vec::with_capacity(initial_cap);
 
         while let Some(chunk) = response
             .chunk()
@@ -281,8 +312,14 @@ impl NetworkClient {
                 }
             }
 
+            let next_len = downloaded.saturating_add(chunk.len() as u64);
+            if next_len > MAX_DOWNLOAD_BYTES {
+                return Err(NetError::Offline(format!(
+                    "Download exceeded maximum allowed limit ({MAX_DOWNLOAD_BYTES} bytes)"
+                )));
+            }
             buffer.extend_from_slice(&chunk);
-            downloaded += chunk.len() as u64;
+            downloaded = next_len;
 
             let progress = if let Some(total) = total_size {
                 if total > 0 {
@@ -302,6 +339,7 @@ impl NetworkClient {
 
     /// Downloads text content (e.g. SHA256SUMS or SHA256SUMS.sig).
     pub async fn fetch_text(&self, url: &str) -> Result<String, NetError> {
+        validate_https_url(url)?;
         let resp = self
             .client
             .get(url)
@@ -309,9 +347,24 @@ impl NetworkClient {
             .await
             .map_err(|e| NetError::Offline(e.to_string()))?
             .error_for_status()?;
-        resp.text()
+        if let Some(len) = resp.content_length() {
+            if len > MAX_TEXT_BYTES as u64 {
+                return Err(NetError::Offline(format!(
+                    "Manifest size ({len} bytes) exceeds maximum allowed limit ({MAX_TEXT_BYTES} bytes)"
+                )));
+            }
+        }
+        let bytes = resp
+            .bytes()
             .await
-            .map_err(|e| NetError::Offline(e.to_string()))
+            .map_err(|e| NetError::Offline(e.to_string()))?;
+        if bytes.len() > MAX_TEXT_BYTES {
+            return Err(NetError::Offline(format!(
+                "Manifest exceeded maximum allowed limit ({MAX_TEXT_BYTES} bytes)"
+            )));
+        }
+        String::from_utf8(bytes.to_vec())
+            .map_err(|e| NetError::Offline(format!("Invalid UTF-8 in manifest: {e}")))
     }
 
     /// Verifies that data matches an expected SHA-256 hash (hex string).
@@ -391,5 +444,22 @@ mod tests {
     fn test_parse_hex() {
         let bytes = parse_hex("deadbeef").unwrap();
         assert_eq!(bytes, vec![0xde, 0xad, 0xbe, 0xef]);
+    }
+
+    #[test]
+    fn test_validate_https_url() {
+        assert!(validate_https_url("https://github.com/MOzcelik14/prism-suite").is_ok());
+        assert!(validate_https_url("http://github.com/MOzcelik14/prism-suite").is_err());
+        assert!(validate_https_url("file:///etc/passwd").is_err());
+        assert!(validate_https_url("").is_err());
+    }
+
+    #[test]
+    fn test_calver_semver_ordering() {
+        let legacy = parse_version("v1.2.3").unwrap();
+        let calver_0 = parse_version("v2026.11.0").unwrap();
+        let calver_3 = parse_version("2026.11.3").unwrap();
+        assert!(calver_0 > legacy);
+        assert!(calver_3 > calver_0);
     }
 }
