@@ -2,6 +2,12 @@
 
 All notable changes to **prisM. Suite** are documented in this file.
 
+## [v2026.12.0] - 2026-12-16
+
+### Changed
+- Updated 104 workspace dependencies in `Cargo.lock` to latest compatible versions (`hyper`, `hyper-rustls`, `http`, `flate2`, `chrono`, `env_logger`, `rustls`, `tokio`, etc.).
+- Adopted December CalVer release (`2026.12.0`).
+
 ## [v2026.11.1] - 2026-12-06
 
 ### Security
