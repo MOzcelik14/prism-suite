@@ -14,7 +14,13 @@ pub enum AppId {
 }
 
 impl AppId {
-    pub const ALL: [AppId; 5] = [AppId::Trim, AppId::Stem, AppId::Beam, AppId::Dram, AppId::Jam];
+    pub const ALL: [AppId; 5] = [
+        AppId::Trim,
+        AppId::Stem,
+        AppId::Beam,
+        AppId::Dram,
+        AppId::Jam,
+    ];
 
     pub fn as_str(&self) -> &'static str {
         match self {
