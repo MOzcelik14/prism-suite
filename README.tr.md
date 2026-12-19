@@ -14,7 +14,7 @@
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Built%20with-Rust-2f3542?style=flat-square" alt="Rust ile Geliştirildi" /></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-2f3542?style=flat-square" alt="Platform: Linux | Windows" /></a>
   <a href="https://github.com/MOzcelik14/prism-suite/commits/master"><img src="https://img.shields.io/github/last-commit/MOzcelik14/prism-suite?style=flat-square&color=2f3542" alt="Son Commit" /></a>
-  <a href="#applications"><img src="https://img.shields.io/badge/Suite-4%20Applications-2f3542?style=flat-square" alt="Paket: 4 Uygulama" /></a>
+  <a href="#applications"><img src="https://img.shields.io/badge/Suite-5%20Applications-2f3542?style=flat-square" alt="Paket: 5 Uygulama" /></a>
 </p>
 
 <p>
@@ -37,13 +37,13 @@
 
 ## Genel Bakış
 
-**prisM. Suite**, Rust ile geliştirilmiş bağımsız, yerel öncelikli yaratıcı masaüstü uygulamalarını ve bu uygulamaları tek merkezden yöneten yerel masaüstü başlatıcısını bir araya getiren açık kaynaklı bir ekosistemdir. Paket; video kurgu (**triM.**), çok kanallı ses üretimi (**steM.**), tahribatsız RAW fotoğraf geliştirme (**beaM.**) ve senaryo yazımı (**draM.**) araçlarını kapsar.
+**prisM. Suite**, Rust ile geliştirilmiş bağımsız, yerel öncelikli yaratıcı masaüstü uygulamalarını ve bu uygulamaları tek merkezden yöneten yerel masaüstü başlatıcısını bir araya getiren açık kaynaklı bir ekosistemdir. Paket; video kurgu (**triM.**), çok kanallı ses üretimi (**steM.**), tahribatsız RAW fotoğraf geliştirme (**beaM.**), senaryo yazımı (**draM.**) ve pattern tabanlı müzik prodüksiyonu (**jaM.**) araçlarını kapsar.
 
 Ekosistemdeki her uygulama doğrudan dosya sistemi üzerinde çalışan bağımsız bir yerel ikili dosya olarak çalışır; telemetri toplamaz, kullanıcı hesabı veya bulut aboneliği gerektirmez. **prisM. Suite** başlatıcısı ise Linux ve Windows sistemlerde sürümleri keşfetmek, indirmeleri doğrulamak, sürümlenmiş kurulumları yönetmek ve uygulamaları başlatmak ya da eski sürüme geri almak için tek bir arayüz sunar.
 
 ## Öne Çıkan Özellikler
 
-- **Tek Merkezden Yönetim**: **triM.**, **steM.**, **beaM.** ve **draM.** uygulamalarını tek bir yerel arayüz üzerinden kurun, güncelleyin, başlatın, geri alın veya kaldırın.
+- **Tek Merkezden Yönetim**: **triM.**, **steM.**, **beaM.**, **draM.** ve **jaM.** uygulamalarını tek bir yerel arayüz üzerinden kurun, güncelleyin, başlatın, geri alın veya kaldırın.
 - **Doğrulanmış Paket Dağıtımı**: GitHub Releases üzerinden indirilen arşivler ayıklanmadan önce `SHA256SUMS` sağlama toplamları ve mevcut olduğunda Ed25519 / Minisign imzalarıyla doğrulanır; arşiv ayıklayıcı dizin atlama saldırılarına karşı korumalıdır.
 - **Atomik Sürüm Geçişi ve Geri Alma**: Her sürüm ayrı bir sürüm dizinine kurulur ve `current` sembolik bağı (Windows üzerinde dizin bağlantısı) ile etkinleştirilir; önceki sürüm `previous` bağlantısıyla tek tıkla geri dönüş için saklanır.
 - **Bağımsız Süreç Çalıştırma**: Uygulamalar kendi işletim sistemi süreç ağaçlarında çalışır; başlatıcıyı kapatmak veya güncellemek açık olan düzenleme oturumlarını kesintiye uğratmaz.
@@ -57,6 +57,7 @@ Ekosistemdeki her uygulama doğrudan dosya sistemi üzerinde çalışan bağıms
 | **steM.** | Çok kanallı ses istasyonu ve dalga formu düzenleyici | Aktif geliştirme | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/steM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/steM/releases) | Linux, Windows | [MOzcelik14/steM](https://github.com/MOzcelik14/steM) |
 | **beaM.** | Tahribatsız RAW fotoğraf geliştirici ve katalog yöneticisi | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/beaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/beaM/releases) | Linux, Windows | [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM) |
 | **draM.** | Senaryo editörü ve PDF sayfalama aracı | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/draM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/draM/releases) | Linux, macOS, Windows | [MOzcelik14/draM](https://github.com/MOzcelik14/draM) |
+| **jaM.** | Pattern tabanlı müzik prodüksiyon stüdyosu ve beatmaker | Aktif geliştirme | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/jaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/jaM/releases) | Linux, Windows | [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM) |
 
 ### triM.
 
@@ -73,6 +74,10 @@ Ekosistemdeki her uygulama doğrudan dosya sistemi üzerinde çalışan bağıms
 ### draM.
 
 **draM.**, aktif arayüz dilinden bağımsız olarak hem Türkçe hem İngilizce senaryo biçimlendirme kurallarına göre tasarlanmış, tamamen güvenli Rust (`#![forbid(unsafe_code)]`) ile yazılmış bir senaryo editörüdür. Canlı sayfa sonu hesaplama, ikili diyalog sütunları, indeks kartları (Beat Board), revizyon işaretleri, karakter ve mekân döküm raporları, Fountain/FDX/Fade In uyumu ve gömülü Courier Prime PDF çıktısı sunar. Projeler sürümlenmiş `.dram` ZIP arşivlerinde saklanır. Ayrıntılar için [draM. README](https://github.com/MOzcelik14/draM/blob/main/README.tr.md) dosyasına bakın.
+
+### jaM.
+
+**jaM.**, [LoopCraft](https://github.com/storytold/loopcraft) (`MIT OR Apache-2.0`) temel alınarak Rust, `wgpu` ve `egui` ile geliştirilmiş pattern tabanlı bir müzik prodüksiyon stüdyosu ve beatmaker uygulamasıdır. Step sequencer, piyano rulosu, ses esnetmeli ve ince ızgara hizalamalı oynatma listesi, mikser, kanal başına yönlendirmeli drum pad'ler, CLAP/VST3 eklenti desteği ve gömülü Türkçe/İngilizce arayüz sunar. Ayrıntılar için [jaM. README](https://github.com/MOzcelik14/jaM/blob/main/README.md) dosyasına bakın.
 
 ## Tasarım İlkeleri
 
@@ -92,7 +97,7 @@ flowchart LR
     UI --> Net["prism-net (GitHub Releases / SHA-256 / Ed25519)"]
     UI --> Install["prism-install (Hazırlama / Sembolik Bağ / Masaüstü Kısayolu)"]
     UI --> I18n["prism-i18n (Fluent en / tr)"]
-    Core -->|shared.ron| Apps["triM. / steM. / beaM. / draM."]
+    Core -->|shared.ron| Apps["triM. / steM. / beaM. / draM. / jaM."]
     Install -->|Bağımsız Süreç| Apps
 ```
 
@@ -137,6 +142,7 @@ Başlatıcıyı kullanmadan doğrudan kurulum yapmak isteyen kullanıcılar içi
 - **steM.**: [MOzcelik14/steM Releases](https://github.com/MOzcelik14/steM/releases) (Linux `.tar.gz`, Windows `.zip`)
 - **beaM.**: [MOzcelik14/beaM Releases](https://github.com/MOzcelik14/beaM/releases) (`.deb`, `.rpm`, `.AppImage`, `.tar.gz`, Windows `.exe` kurulum ve `.zip`)
 - **draM.**: [MOzcelik14/draM Releases](https://github.com/MOzcelik14/draM/releases) (`.deb`, Linux `.tar.gz`, macOS arm64 `.tar.gz`, Windows `.zip`)
+- **jaM.**: [MOzcelik14/jaM Releases](https://github.com/MOzcelik14/jaM/releases) (Linux `.tar.gz`, Windows `.zip`)
 
 ### Kaynaktan Derleme
 
@@ -153,7 +159,7 @@ cargo build --release -p prism-app
 ## Başlarken
 
 1. **prisM. Suite** uygulamasını başlatın (Linux'ta `prism`, Windows'ta `prism.exe`).
-2. **Uygulamalar** görünümünde **triM.**, **steM.**, **beaM.** ve **draM.** için kurulum durumunu ve güncel sürümleri inceleyin.
+2. **Uygulamalar** görünümünde **triM.**, **steM.**, **beaM.**, **draM.** ve **jaM.** için kurulum durumunu ve güncel sürümleri inceleyin.
 3. Kurmak istediğiniz uygulamanın kartındaki **Kur** düğmesine tıklayın; paket indirilir, doğrulanır ve kurulur. Kurulum tamamlandıktan sonra **Başlat** düğmesi uygulamayı bağımsız bir süreçte açar ve Linux'ta masaüstü menü kısayolu oluşturur.
 4. Sol menüdeki **Ayarlar** ekranından Türkçe/İngilizce dilini, güncelleme denetim sıklığını, kararlı/beta kanalını veya özel kurulum dizinini seçin.
 5. Ekosistemdeki son sürüm notlarını görmek için **Yenilikler** sekmesini açın.
@@ -212,6 +218,7 @@ Hata bildirimleri ve pull request'ler ilgili bileşenin kendi deposuna açılmal
 - Ses motoru, DSP veya çok kanallı miksaj konuları: [MOzcelik14/steM](https://github.com/MOzcelik14/steM/issues)
 - RAW çözme, GPU gölgelendiricileri veya fotoğraf kütüphanesi konuları: [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM/issues)
 - Senaryo biçimlendirme, sayfalama veya PDF dışa aktarma konuları: [MOzcelik14/draM](https://github.com/MOzcelik14/draM/issues)
+- Pattern tabanlı müzik prodüksiyonu, oynatma listesi veya eklenti desteği konuları: [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM/issues)
 
 Herhangi bir çalışma alanında pull request açmadan önce `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings` ve `cargo test --workspace` komutlarını çalıştırın.
 
@@ -228,6 +235,7 @@ Herhangi bir çalışma alanında pull request açmadan önce `cargo fmt --check
 | **steM.** (`steM`) | GNU General Public License v3.0 or later (`GPL-3.0-or-later`) | [steM LICENSE](https://github.com/MOzcelik14/steM/blob/master/LICENSE) |
 | **beaM.** (`beaM`) | GNU General Public License v3.0 only (`GPL-3.0-only`) | [beaM LICENSE](https://github.com/MOzcelik14/beaM/blob/master/LICENSE) |
 | **draM.** (`draM`) | MIT veya Apache-2.0 çift lisanslı (`MIT OR Apache-2.0`) | [draM LICENSE-MIT](https://github.com/MOzcelik14/draM/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/MOzcelik14/draM/blob/main/LICENSE-APACHE) |
+| **jaM.** (`jaM`) | MIT veya Apache-2.0 çift lisanslı (`MIT OR Apache-2.0`, LoopCraft temel alınarak) | [jaM LICENSE-MIT](https://github.com/MOzcelik14/jaM/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/MOzcelik14/jaM/blob/main/LICENSE-APACHE) |
 
 ## Teşekkürler
 
@@ -253,5 +261,5 @@ Herhangi bir çalışma alanında pull request açmadan önce `cargo fmt --check
 ---
 
 <div align="center">
-  <p><a href="https://mozcelik14.github.io/prism-suite/">prisM. Suite</a> · <a href="https://github.com/MOzcelik14/triM">triM.</a> · <a href="https://github.com/MOzcelik14/steM">steM.</a> · <a href="https://github.com/MOzcelik14/beaM">beaM.</a> · <a href="https://github.com/MOzcelik14/draM">draM.</a></p>
+  <p><a href="https://mozcelik14.github.io/prism-suite/">prisM. Suite</a> · <a href="https://github.com/MOzcelik14/triM">triM.</a> · <a href="https://github.com/MOzcelik14/steM">steM.</a> · <a href="https://github.com/MOzcelik14/beaM">beaM.</a> · <a href="https://github.com/MOzcelik14/draM">draM.</a> · <a href="https://github.com/MOzcelik14/jaM">jaM.</a></p>
 </div>

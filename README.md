@@ -14,7 +14,7 @@
   <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Built%20with-Rust-2f3542?style=flat-square" alt="Built with Rust" /></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-2f3542?style=flat-square" alt="Platform: Linux | Windows" /></a>
   <a href="https://github.com/MOzcelik14/prism-suite/commits/master"><img src="https://img.shields.io/github/last-commit/MOzcelik14/prism-suite?style=flat-square&color=2f3542" alt="Last Commit" /></a>
-  <a href="#applications"><img src="https://img.shields.io/badge/Suite-4%20Applications-2f3542?style=flat-square" alt="Suite: 4 Applications" /></a>
+  <a href="#applications"><img src="https://img.shields.io/badge/Suite-5%20Applications-2f3542?style=flat-square" alt="Suite: 5 Applications" /></a>
 </p>
 
 <p>
@@ -37,13 +37,13 @@
 
 ## Overview
 
-**prisM. Suite** is a coordinated ecosystem of independent, local-first creative desktop applications written in Rust, paired with a native desktop launcher and package supervisor. The suite covers video editing (**triM.**), multi-track audio production (**steM.**), non-destructive RAW photo development (**beaM.**), and screenwriting (**draM.**).
+**prisM. Suite** is a coordinated ecosystem of independent, local-first creative desktop applications written in Rust, paired with a native desktop launcher and package supervisor. The suite covers video editing (**triM.**), multi-track audio production (**steM.**), non-destructive RAW photo development (**beaM.**), screenwriting (**draM.**), and pattern-based music production (**jaM.**).
 
 Every application in the suite operates as a standalone native binary with direct filesystem storage, zero telemetry, and no user account or cloud subscription requirements. The **prisM. Suite** launcher provides a single interface to discover releases, verify downloads, manage versioned installations, and launch or roll back applications on Linux and Windows.
 
 ## Highlights
 
-- **Unified Desktop Hub**: Install, update, launch, roll back, and uninstall **triM.**, **steM.**, **beaM.**, and **draM.** from a single native interface.
+- **Unified Desktop Hub**: Install, update, launch, roll back, and uninstall **triM.**, **steM.**, **beaM.**, **draM.**, and **jaM.** from a single native interface.
 - **Verified Package Delivery**: Downloads from GitHub Releases are checked against `SHA256SUMS` manifests and optional Ed25519 / Minisign signatures before extraction, with path-traversal sanitization in the archive extractor.
 - **Atomic Version Switching and Rollback**: Each application version is extracted into an isolated version directory and activated via a `current` symlink (or directory junction on Windows), keeping the `previous` release available for one-click rollback.
 - **Detached Process Execution**: Applications run in independent OS process trees so closing or updating the launcher does not interrupt active editing sessions.
@@ -57,6 +57,7 @@ Every application in the suite operates as a standalone native binary with direc
 | **steM.** | Multi-track audio workstation and waveform editor | Active development | [![Release](https://img.shields.io/github/v/release/MOzcelik14/steM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/steM/releases) | Linux, Windows | [MOzcelik14/steM](https://github.com/MOzcelik14/steM) |
 | **beaM.** | Non-destructive RAW photo developer and catalog | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/beaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/beaM/releases) | Linux, Windows | [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM) |
 | **draM.** | Screenplay editor and PDF pagination tool | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/draM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/draM/releases) | Linux, macOS, Windows | [MOzcelik14/draM](https://github.com/MOzcelik14/draM) |
+| **jaM.** | Pattern-based music production studio and beatmaker | Active development | [![Release](https://img.shields.io/github/v/release/MOzcelik14/jaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/jaM/releases) | Linux, Windows | [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM) |
 
 ### triM.
 
@@ -73,6 +74,10 @@ Every application in the suite operates as a standalone native binary with direc
 ### draM.
 
 **draM.** is a safe-Rust (`#![forbid(unsafe_code)]`) screenplay writing application designed around both Turkish and English screenplay formatting rules, decoupled from the active UI language. It features live page-break pagination, dual dialogue columns, an index card beat board, revision marks, character and location breakdown reports, Fountain/FDX/Fade In interchange, and embedded Courier Prime PDF export. Projects are saved in versioned `.dram` ZIP archives. See the [draM. README](https://github.com/MOzcelik14/draM/blob/main/README.md) for full details.
+
+### jaM.
+
+**jaM.** is a pattern-based music production studio and beatmaker built on [LoopCraft](https://github.com/storytold/loopcraft) (`MIT OR Apache-2.0`) in Rust with `wgpu` and `egui`. It includes a step sequencer, piano roll, playlist with audio stretching and fine snap-to-grid subdivisions, mixer, drum pads with per-pad mixer routing, CLAP/VST3 plugin hosting, and embedded English/Turkish localization. See the [jaM. README](https://github.com/MOzcelik14/jaM/blob/main/README.md) for full details.
 
 ## Design Principles
 
@@ -92,7 +97,7 @@ flowchart LR
     UI --> Net["prism-net (GitHub Releases / SHA-256 / Ed25519)"]
     UI --> Install["prism-install (Staging / Symlinks / Desktop Entry)"]
     UI --> I18n["prism-i18n (Fluent en / tr)"]
-    Core -->|shared.ron| Apps["triM. / steM. / beaM. / draM."]
+    Core -->|shared.ron| Apps["triM. / steM. / beaM. / draM. / jaM."]
     Install -->|Detached Process| Apps
 ```
 
@@ -137,6 +142,7 @@ Each application publishes standalone builds on its own GitHub Releases page for
 - **steM.**: [MOzcelik14/steM Releases](https://github.com/MOzcelik14/steM/releases) (Linux `.tar.gz`, Windows `.zip`)
 - **beaM.**: [MOzcelik14/beaM Releases](https://github.com/MOzcelik14/beaM/releases) (`.deb`, `.rpm`, `.AppImage`, `.tar.gz`, Windows `.exe` installer and `.zip`)
 - **draM.**: [MOzcelik14/draM Releases](https://github.com/MOzcelik14/draM/releases) (`.deb`, Linux `.tar.gz`, macOS arm64 `.tar.gz`, Windows `.zip`)
+- **jaM.**: [MOzcelik14/jaM Releases](https://github.com/MOzcelik14/jaM/releases) (Linux `.tar.gz`, Windows `.zip`)
 
 ### Building the Launcher from Source
 
@@ -153,7 +159,7 @@ cargo build --release -p prism-app
 ## Getting Started
 
 1. Launch **prisM. Suite** (`prism` on Linux or `prism.exe` on Windows).
-2. Open the **Applications** view to see installation status and the latest available releases for **triM.**, **steM.**, **beaM.**, and **draM.**.
+2. Open the **Applications** view to see installation status and the latest available releases for **triM.**, **steM.**, **beaM.**, **draM.**, and **jaM.**.
 3. Click **Install** on any application card to download, verify, and stage the latest release. Once installed, **Launch** opens the application in an independent process and registers desktop menu shortcuts on Linux.
 4. Use **Settings** in the left rail to switch between English and Turkish, configure release check frequency, select stable or beta channels, or set a custom installation directory.
 5. Check **What's New** to review recent release notes across the ecosystem.
@@ -212,6 +218,7 @@ Issues, bug reports, and pull requests should be filed directly in the repositor
 - Audio engine, DSP, or multi-track mixing issues: [MOzcelik14/steM](https://github.com/MOzcelik14/steM/issues)
 - RAW decoding, GPU shaders, or photo library issues: [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM/issues)
 - Screenplay formatting, pagination, or PDF export issues: [MOzcelik14/draM](https://github.com/MOzcelik14/draM/issues)
+- Pattern-based music production, playlist, or plugin hosting issues: [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM/issues)
 
 Before opening a pull request in any workspace, run `cargo fmt --check`, `cargo clippy --workspace --all-targets -- -D warnings`, and `cargo test --workspace`.
 
@@ -228,6 +235,7 @@ Before opening a pull request in any workspace, run `cargo fmt --check`, `cargo 
 | **steM.** (`steM`) | GNU General Public License v3.0 or later (`GPL-3.0-or-later`) | [steM LICENSE](https://github.com/MOzcelik14/steM/blob/master/LICENSE) |
 | **beaM.** (`beaM`) | GNU General Public License v3.0 only (`GPL-3.0-only`) | [beaM LICENSE](https://github.com/MOzcelik14/beaM/blob/master/LICENSE) |
 | **draM.** (`draM`) | Dual-licensed under MIT or Apache-2.0 (`MIT OR Apache-2.0`) | [draM LICENSE-MIT](https://github.com/MOzcelik14/draM/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/MOzcelik14/draM/blob/main/LICENSE-APACHE) |
+| **jaM.** (`jaM`) | Dual-licensed under MIT or Apache-2.0 (`MIT OR Apache-2.0`, based on LoopCraft) | [jaM LICENSE-MIT](https://github.com/MOzcelik14/jaM/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/MOzcelik14/jaM/blob/main/LICENSE-APACHE) |
 
 ## Acknowledgements
 
@@ -253,5 +261,5 @@ The **prisM. Suite** launcher builds on the following open-source crates and spe
 ---
 
 <div align="center">
-  <p><a href="https://mozcelik14.github.io/prism-suite/">prisM. Suite</a> · <a href="https://github.com/MOzcelik14/triM">triM.</a> · <a href="https://github.com/MOzcelik14/steM">steM.</a> · <a href="https://github.com/MOzcelik14/beaM">beaM.</a> · <a href="https://github.com/MOzcelik14/draM">draM.</a></p>
+  <p><a href="https://mozcelik14.github.io/prism-suite/">prisM. Suite</a> · <a href="https://github.com/MOzcelik14/triM">triM.</a> · <a href="https://github.com/MOzcelik14/steM">steM.</a> · <a href="https://github.com/MOzcelik14/beaM">beaM.</a> · <a href="https://github.com/MOzcelik14/draM">draM.</a> · <a href="https://github.com/MOzcelik14/jaM">jaM.</a></p>
 </div>
