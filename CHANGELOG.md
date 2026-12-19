@@ -2,6 +2,12 @@
 
 All notable changes to **prisM. Suite** are documented in this file.
 
+## [v2026.12.1] - 2026-12-19
+
+### Added
+- Added `jaM.` (pattern-based music production studio, based on LoopCraft `MIT OR Apache-2.0`) as the 5th application in the prisM. Suite catalog (`MOzcelik14/jaM`, `main`).
+- Added `jaM.` app icon assets (`jam.svg`, `jam.png`, `jam.rgba`), Rose/Coral accent token (`ACCENT_ROSE`), CLI `jam` identifier, and English/Turkish localization entries.
+
 ## [v2026.12.0] - 2026-12-16
 
 ### Changed
