@@ -2,6 +2,14 @@
 
 All notable changes to **prisM. Suite** are documented in this file.
 
+## [v2026.12.2] - 2026-12-19
+
+### Fixed
+- Updated `jaM.` `primary_binary_name` from `loopcraft` to `jam` to match `MOzcelik14/jaM` `v2026.12.1+` release archives.
+
+### Changed
+- Updated English and Turkish READMEs to include `jaM.` as the 5th application in the suite.
+
 ## [v2026.12.1] - 2026-12-19
 
 ### Added
