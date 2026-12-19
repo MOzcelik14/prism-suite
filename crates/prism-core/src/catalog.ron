@@ -57,7 +57,7 @@
             runtime_notes_key: Some("app-jam-runtime-notes"),
             repository: "https://github.com/MOzcelik14/jaM",
             default_branch: "main",
-            primary_binary_name: "loopcraft",
+            primary_binary_name: "jam",
             accent_color: (251, 113, 133),
         ),
     ]
