@@ -21,6 +21,11 @@ app-dram-tagline = Screenplay writing studio with Turkish & English formatting
 app-dram-description = Focused desktop screenwriting app with industry-standard formatting, Courier Prime PDF export, scene navigator, and Fountain/FDX/Fade In support.
 app-dram-runtime-notes = Standalone native binary; no external runtime dependencies required.
 
+# App Catalog: jaM.
+app-jam-tagline = Pattern-based music production studio and beatmaker
+app-jam-description = Built on LoopCraft (MIT OR Apache-2.0) in Rust with wgpu and egui. Features a step sequencer, piano roll, playlist with audio stretching, mixer, drum pads, CLAP/VST3 plugins, and Turkish/English UI.
+app-jam-runtime-notes = Linux, macOS & Windows. Native audio backend with low-latency playback and CLAP/VST3 support.
+
 # Actions
 action-launch = Launch
 action-install = Install
@@ -135,12 +140,14 @@ compare-trim = Adobe Premiere Pro alternative
 compare-stem = Audacity & Reaper alternative
 compare-beam = Adobe Lightroom alternative
 compare-dram = Final Draft & Fade In alternative
+compare-jam = FL Studio & Ableton alternative
 
 # Categories
 category-trim = Video Editor
 category-stem = Audio Workstation
 category-beam = RAW Photo Editor
 category-dram = Screenplay Editor
+category-jam = Music Production
 
 # Status & Badges
 home-all-up-to-date = All apps are up to date

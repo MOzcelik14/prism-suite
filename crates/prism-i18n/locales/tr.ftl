@@ -21,6 +21,11 @@ app-dram-tagline = Türkçe ve İngilizce senaryo kurallarına tam uyumlu senary
 app-dram-description = Otomatik senaryo biçimlendirme, Courier Prime gömülü PDF çıktısı, sahne gezgini ve Fountain/FDX/Fade In uyumu sunan odaklanmış senaryo yazım uygulaması.
 app-dram-runtime-notes = Bağımsız yerel uygulama; harici çalışma zamanı gerektirmez.
 
+# App Catalog: jaM.
+app-jam-tagline = Pattern tabanlı müzik prodüksiyon stüdyosu ve beatmaker
+app-jam-description = LoopCraft (MIT OR Apache-2.0) temel alınarak Rust, wgpu ve egui ile geliştirildi. Step sequencer, piano roll, ses esnetmeli playlist, mikser, drum pad, CLAP/VST3 eklenti ve Türkçe/İngilizce arayüz desteği sunar.
+app-jam-runtime-notes = Linux, macOS ve Windows. Düşük gecikmeli yerel ses çıkışı ve CLAP/VST3 eklenti desteği.
+
 # Actions
 action-launch = Başlat
 action-install = Yükle
@@ -135,12 +140,14 @@ compare-trim = Adobe Premiere Pro alternatifi
 compare-stem = Audacity ve Reaper alternatifi
 compare-beam = Adobe Lightroom alternatifi
 compare-dram = Final Draft ve Fade In alternatifi
+compare-jam = FL Studio ve Ableton alternatifi
 
 # Categories
 category-trim = Video Düzenleyici
 category-stem = Ses İstasyonu
 category-beam = RAW Fotoğraf Düzenleyici
 category-dram = Senaryo Editörü
+category-jam = Müzik Prodüksiyon
 
 # Status & Badges
 home-all-up-to-date = Tüm uygulamalar güncel

@@ -10,9 +10,9 @@ use prism_core::state::AppInstallState;
 use crate::app::{AppFilter, PrismApp};
 use crate::icons::draw_app_icon;
 use crate::theme::{
-    ACCENT_AMBER, ACCENT_CYAN, ACCENT_EMERALD, ACCENT_INDIGO, ACCENT_RED, ACCENT_VIOLET,
-    BG_SURFACE, BG_SURFACE_ELEVATED, BG_SURFACE_HOVER, BORDER_STRONG, BORDER_SUBTLE, TEXT_MUTED,
-    TEXT_PRIMARY, TEXT_SECONDARY,
+    ACCENT_AMBER, ACCENT_CYAN, ACCENT_EMERALD, ACCENT_INDIGO, ACCENT_RED, ACCENT_ROSE,
+    ACCENT_VIOLET, BG_SURFACE, BG_SURFACE_ELEVATED, BG_SURFACE_HOVER, BORDER_STRONG, BORDER_SUBTLE,
+    TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY,
 };
 use crate::ui::vector_icons::{draw_external_arrow, draw_status_dot};
 
@@ -234,6 +234,7 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
         AppId::Stem => ACCENT_EMERALD,
         AppId::Beam => ACCENT_VIOLET,
         AppId::Dram => ACCENT_AMBER,
+        AppId::Jam => ACCENT_ROSE,
     };
 
     let card_resp = ui.allocate_ui(vec2(card_width, card_height), |ui| {
@@ -338,6 +339,7 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
                                         AppId::Stem => app.i18n.text("category-stem"),
                                         AppId::Beam => app.i18n.text("category-beam"),
                                         AppId::Dram => app.i18n.text("category-dram"),
+                                        AppId::Jam => app.i18n.text("category-jam"),
                                     };
                                     egui::Frame::none()
                                         .fill(accent_col.linear_multiply(0.14))
@@ -362,6 +364,7 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
                                     AppId::Stem => app.i18n.text("compare-stem"),
                                     AppId::Beam => app.i18n.text("compare-beam"),
                                     AppId::Dram => app.i18n.text("compare-dram"),
+                                    AppId::Jam => app.i18n.text("compare-jam"),
                                 };
                                 ui.label(RichText::new(comparison).size(11.0).color(TEXT_MUTED));
                             });
@@ -441,6 +444,8 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
                                 (AppId::Beam, _) => &["wgpu Vulkan", "Rec.2020", "RAW Engine"],
                                 (AppId::Dram, "tr") => &["Courier Prime", "PDF / FDX", "TR / EN"],
                                 (AppId::Dram, _) => &["Courier Prime", "PDF / FDX", "TR / EN"],
+                                (AppId::Jam, "tr") => &["Rust + wgpu", "CLAP / VST3", "TR / EN"],
+                                (AppId::Jam, _) => &["Rust + wgpu", "CLAP / VST3", "TR / EN"],
                             };
 
                             for &chip in chips {

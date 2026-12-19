@@ -32,6 +32,11 @@ pub fn draw_app_icon(painter: &Painter, rect: Rect, app_id: AppId) {
             Color32::from_rgb(245, 158, 11), // Amber 500
             Color32::from_rgb(245, 158, 11),
         ),
+        AppId::Jam => (
+            Color32::from_rgb(42, 14, 24),    // Dark Rose
+            Color32::from_rgb(251, 113, 133), // Rose 400
+            Color32::from_rgb(251, 113, 133),
+        ),
     };
 
     // Draw background rounded rect
@@ -154,6 +159,17 @@ pub fn draw_app_icon(painter: &Painter, rect: Rect, app_id: AppId) {
                 ],
                 stroke,
             );
+        }
+        AppId::Jam => {
+            // Beat step bars
+            for (i, h) in [0.16_f32, 0.30, 0.22, 0.36].into_iter().enumerate() {
+                let x = m_mid + (i as f32 - 1.5) * size * 0.075_f32;
+                let bar = Rect::from_min_max(
+                    Pos2::new(x - size * 0.022_f32, m_top + m_height * 0.48_f32 - size * h),
+                    Pos2::new(x + size * 0.022_f32, m_top + m_height * 0.48_f32),
+                );
+                painter.rect_filled(bar, Rounding::same(size * 0.01_f32), accent_color);
+            }
         }
     }
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- App icon base -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#17181C" stroke="#2C313C" stroke-width="1.5"/>
+
+  <!-- Beat step bars -->
+  <rect x="14" y="34" width="7" height="14" rx="2" fill="#FB7185" opacity="0.55"/>
+  <rect x="24" y="22" width="7" height="26" rx="2" fill="#FB7185"/>
+  <rect x="34" y="28" width="7" height="20" rx="2" fill="#FB7185" opacity="0.75"/>
+  <rect x="44" y="16" width="7" height="32" rx="2" fill="#F7F6F2"/>
+
+  <!-- Trailing dot motif -->
+  <circle cx="49" cy="49" r="3" fill="#FB7185"/>
+</svg>

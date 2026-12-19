@@ -36,6 +36,7 @@ pub fn parse_app_id(raw: &str) -> Result<AppId, String> {
         "stem" => Ok(AppId::Stem),
         "beam" => Ok(AppId::Beam),
         "dram" => Ok(AppId::Dram),
+        "jam" => Ok(AppId::Jam),
         other => Err(format!(
             "Unknown app '{other}'. Expected one of: trim, stem, beam, dram"
         )),

@@ -25,6 +25,7 @@ pub const ACCENT_CYAN: Color32 = Color32::from_rgb(56, 189, 248);
 pub const ACCENT_EMERALD: Color32 = Color32::from_rgb(16, 185, 129);
 pub const ACCENT_VIOLET: Color32 = Color32::from_rgb(168, 85, 247);
 pub const ACCENT_AMBER: Color32 = Color32::from_rgb(217, 119, 6);
+pub const ACCENT_ROSE: Color32 = Color32::from_rgb(251, 113, 133);
 pub const ACCENT_RED: Color32 = Color32::from_rgb(220, 38, 38);
 
 /// Configures egui visuals and spacing with a refined dark obsidian desktop theme.

@@ -48,5 +48,17 @@
             primary_binary_name: "dram",
             accent_color: (245, 158, 11),
         ),
+        (
+            id: Jam,
+            display_name: "jaM.",
+            category: "music",
+            tagline_key: "app-jam-tagline",
+            description_key: "app-jam-description",
+            runtime_notes_key: Some("app-jam-runtime-notes"),
+            repository: "https://github.com/MOzcelik14/jaM",
+            default_branch: "main",
+            primary_binary_name: "loopcraft",
+            accent_color: (251, 113, 133),
+        ),
     ]
 )

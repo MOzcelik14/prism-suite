@@ -925,7 +925,7 @@ impl eframe::App for PrismApp {
 
         // Lazy load authentic application icon textures
         if self.app_textures.is_empty() {
-            let app_icons: [(AppId, &str, &[u8]); 4] = [
+            let app_icons: [(AppId, &str, &[u8]); 5] = [
                 (
                     AppId::Trim,
                     "trim_icon",
@@ -945,6 +945,11 @@ impl eframe::App for PrismApp {
                     AppId::Dram,
                     "dram_icon",
                     include_bytes!("../../../assets/apps/dram.rgba"),
+                ),
+                (
+                    AppId::Jam,
+                    "jam_icon",
+                    include_bytes!("../../../assets/apps/jam.rgba"),
                 ),
             ];
             for (id, name, bytes) in app_icons {
@@ -1056,6 +1061,7 @@ fn find_local_project_binary(app_id: AppId) -> Option<PathBuf> {
         AppId::Stem => ("steM", "stem"),
         AppId::Beam => ("beaM", "beam"),
         AppId::Dram => ("draM", "dram"),
+        AppId::Jam => ("jaM", "jam"),
     };
 
     if let Ok(home) = std::env::var("HOME") {
