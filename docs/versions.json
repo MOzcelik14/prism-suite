@@ -12,8 +12,8 @@
     "win_url": "https://github.com/MOzcelik14/prism-suite/releases/download/v2026.12.2/prism-2026.12.2-windows-x86_64.zip",
     "win_name": "prism-2026.12.2-windows-x86_64.zip"
   },
-  "trim": "v2026.12.2",
+  "trim": "v2026.12.3",
   "stem": "v2026.12.2",
   "beam": "v2026.12.1",
-  "dram": "v2026.12.1"
+  "dram": "v2026.12.2"
 }
