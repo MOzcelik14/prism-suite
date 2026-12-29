@@ -946,11 +946,6 @@ impl eframe::App for PrismApp {
                     "dram_icon",
                     include_bytes!("../../../assets/apps/dram.rgba"),
                 ),
-                (
-                    AppId::Jam,
-                    "jam_icon",
-                    include_bytes!("../../../assets/apps/jam.rgba"),
-                ),
             ];
             for (id, name, bytes) in app_icons {
                 let img = egui::ColorImage::from_rgba_unmultiplied([256, 256], bytes);
@@ -1061,7 +1056,6 @@ fn find_local_project_binary(app_id: AppId) -> Option<PathBuf> {
         AppId::Stem => ("steM", "stem"),
         AppId::Beam => ("beaM", "beam"),
         AppId::Dram => ("draM", "dram"),
-        AppId::Jam => ("jaM", "jam"),
     };
 
     if let Ok(home) = std::env::var("HOME") {
