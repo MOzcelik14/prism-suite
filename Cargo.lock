@@ -2421,7 +2421,6 @@ name = "prism-core"
 version = "2026.12.2"
 dependencies = [
  "directories",
- "log",
  "ron",
  "semver",
  "serde",
@@ -2433,7 +2432,6 @@ name = "prism-i18n"
 version = "2026.12.2"
 dependencies = [
  "fluent-bundle",
- "log",
  "sys-locale",
  "thiserror 1.0.69",
  "unic-langid",

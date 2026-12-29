@@ -12,4 +12,3 @@ ron.workspace = true
 thiserror.workspace = true
 semver.workspace = true
 directories.workspace = true
-log.workspace = true
