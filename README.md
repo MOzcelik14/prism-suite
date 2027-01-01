@@ -61,7 +61,7 @@ Every application in the suite operates as a standalone native binary with direc
 
 ### triM.
 
-**triM.** is a local-first non-linear video editor combining an `egui` interface, an OpenGL 3.3 / GLES 3.0 framebuffer preview compositor with CPU fallback, and an FFmpeg-based decoding and export pipeline. It supports unlimited video and audio tracks, Lift/Gamma/Gain color wheels, `.cube` 3D LUTs, video scopes, multi-track 48 kHz audio mixing, subtitles, and EDL/FCPXML interchange. Project state is stored in atomic `.trim` JSON files. See the [triM. README](https://github.com/MOzcelik14/triM/blob/master/README.md) for full details.
+**triM.** is a local-first non-linear video editor combining an `egui` interface, an OpenGL 3.3 / GLES 3.0 framebuffer preview compositor with CPU fallback, and a hybrid [**prisM-Engine**](https://github.com/MOzcelik14/prisM-Engine) + FFmpeg media and export pipeline. Native zero-FFmpeg probing, frame-accurate seeking, video stabilization, and MP4/MKV/WebM/WAV/Ogg export run in pure Rust via `prisM-Engine`, paired with preset-driven FFmpeg rendering (NVENC, QSV, VAAPI, AMF, VideoToolbox, CPU). It supports unlimited video and audio tracks, Lift/Gamma/Gain color wheels, `.cube` 3D LUTs, video scopes, multi-track 48 kHz audio mixing, subtitles, and EDL/FCPXML/OTIO interchange. Project state is stored in atomic `.trim` JSON files. See the [triM. README](https://github.com/MOzcelik14/triM/blob/master/README.md) for full details.
 
 <p align="center">
   <img src="docs/assets/screenshots/trim-workspace.png" alt="triM. video editor workspace" width="860" />
@@ -188,29 +188,30 @@ cargo build --release -p prism-app
 
 | Component | Common Baseline | Application-Specific Notes |
 | :--- | :--- | :--- |
-| Operating System | 64-bit Linux (glibc 2.31+ / Ubuntu 22.04+ recommended) or Windows 10/11 (64-bit) | **draM.** also provides macOS (`arm64`) release builds. |
+| Operating System | 64-bit Linux (glibc 2.31+ / Ubuntu 22.04+ recommended), macOS (`arm64`), or Windows 10/11 (64-bit) | All five applications and the launcher ship multi-platform releases for Linux, macOS, and Windows. |
 | Processor | 64-bit multi-core CPU | **triM.** recommends 6+ cores for multi-track video decoding and software encoding. |
 | Memory | 4 GB RAM minimum (8 GB recommended) | **triM.** and **beaM.** benefit from 8 GB+ for 4K timelines and batch RAW exports. |
-| Graphics | Hardware-accelerated GPU | **triM.** uses OpenGL 3.3 / GLES 3.0 (with CPU fallback); **beaM.** requires Vulkan 1.2+ (Linux/Windows) or DirectX 12 (Windows); **steM.** and **draM.** run on standard desktop graphics. |
-| Runtime Dependencies | None for the launcher | **triM.** requires `ffmpeg` and `ffprobe` in `PATH` on Linux (bundled on Windows); **steM.** uses ALSA/PulseAudio/PipeWire on Linux or WASAPI on Windows; **draM.** uses CUPS (`lp`/`lpr`) on Unix for direct printing. |
+| Graphics | Hardware-accelerated GPU | **triM.** uses OpenGL 3.3 / GLES 3.0 (with CPU fallback); **beaM.** requires Vulkan 1.2+ (Linux/Windows) or DirectX 12 (Windows); **steM.**, **draM.**, and **jaM.** run on standard desktop graphics. |
+| Runtime Dependencies | None for the launcher | **triM.** uses **prisM-Engine** natively and optionally `ffmpeg`/`ffprobe` in `PATH` on Linux for extended formats and hardware encoders (bundled on Windows); **steM.** and **jaM.** use ALSA/PulseAudio/PipeWire on Linux, WASAPI on Windows, or CoreAudio on macOS; **draM.** uses CUPS (`lp`/`lpr`) on Unix for direct printing. |
 
 ## Shared Conventions
 
-- **Cargo workspace layout**: All five repositories use Rust 2021 workspaces organized into focused domain, engine/format, localization, and `eframe`/`egui` application crates under `crates/`.
-- **Localization architecture**: User-facing strings are stored in Fluent `.ftl` bundles (`en.ftl` and `tr.ftl`) and verified for key parity in automated tests.
+- **Cargo workspace layout**: All six repositories use Rust workspaces organized into focused domain, engine/format, localization, and `eframe`/`egui` application crates under `crates/`.
+- **Localization architecture**: User-facing strings are stored in Fluent `.ftl` bundles (`en.ftl` and `tr.ftl`) and verified for key parity in automated tests (or embedded TR/EN tables in **jaM.**).
 - **Keyboard shortcut conventions**: Desktop applications follow standard modifier bindings (`Ctrl+S` save, `Ctrl+Z` / `Ctrl+Y` undo/redo, `Ctrl+F` find, `Ctrl+,` preferences where applicable).
-- **Semantic versioning**: All suite repositories follow Semantic Versioning (`MAJOR.MINOR.PATCH`) with annotated `v*` Git tags triggering multi-platform GitHub Actions release workflows.
+- **Calendar versioning (CalVer)**: All suite repositories follow CalVer (`YYYY.M.PATCH`, e.g., `v2027.1.0`) with annotated `v*` Git tags triggering multi-platform GitHub Actions release workflows.
 - **Commit convention**: Repositories use Conventional Commits prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `style:`) across release and maintenance history.
 
 ## Roadmap
 
 Each component maintains its own roadmap tracked in its repository:
 
-- **prisM. Suite (Launcher)**: Core catalog management, SHA-256 and Ed25519 verification, atomic symlinks/junctions, rollback, Linux `.desktop` integration, self-update, and reactive UI updates are implemented in `v1.2.0`. Ongoing maintenance tracks packaging and release sync automation.
-- **triM.**: Active work tracked in `ROADMAP.md` includes customizable keybindings with conflict detection, Wayland fractional scaling alignment, content-addressed disk cache eviction, and GLSL shader migration for curves and HSL qualifiers.
-- **steM.**: Core multi-track editing, DSP chains, spectral restoration, and mastering analysis are implemented in `v0.6.1`; remaining verification focuses on physical hardware testing across PipeWire, JACK, and ALSA setups.
-- **beaM.**: Feature milestones through `v1.2.6` are released; ongoing direction covers broader camera RAW format support via upstream `rawler`, additional localizations, and performance refinements.
-- **draM.**: All 12 planned `ROADMAP.md` milestones shipped in `v1.0.0`; future enhancements are scoped via GitHub Issues.
+- **prisM. Suite (Launcher)**: Core catalog management, SHA-256 and Ed25519 verification, atomic symlinks/junctions, rollback, Linux `.desktop` integration, Recent Projects Hub, CLI subcommands, self-update with enforced `SHA256SUMS` verification, and reactive UI updates are shipped through `v2027.1.0`.
+- **triM.**: Hybrid **prisM-Engine** + FFmpeg pipeline is shipped through `v2027.1.0`; active work tracked in `ROADMAP.md` includes customizable keybindings with conflict detection, Wayland fractional scaling alignment, content-addressed disk cache eviction, and GLSL shader migration for curves and HSL qualifiers.
+- **steM.**: Core multi-track editing, DSP chains, spectral restoration, and mastering analysis are shipped through `v2027.1.0`; remaining verification focuses on physical hardware testing across PipeWire, JACK, and ALSA setups.
+- **beaM.**: GPU RAW processing, local SQLite catalog, and export pipeline are shipped through `v2027.1.0`; ongoing direction covers broader camera RAW format support via upstream `rawler`, additional localizations, and performance refinements.
+- **draM.**: All 12 planned `ROADMAP.md` milestones are shipped through `v2027.1.0`; future enhancements are scoped via GitHub Issues.
+- **jaM.**: Native pure-Rust pattern-based DAW (Channel Rack, Piano Roll, Playlist, Mixer, Automation Clips, 5 built-in procedural demo songs, TR/EN UI) is in active development at `v2027.1.0`.
 
 ## FAQ
 

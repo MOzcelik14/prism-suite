@@ -61,7 +61,7 @@ Ekosistemdeki her uygulama doğrudan dosya sistemi üzerinde çalışan bağıms
 
 ### triM.
 
-**triM.**, `egui` arayüzünü, CPU yedekli OpenGL 3.3 / GLES 3.0 önizleme birleştiricisini ve FFmpeg tabanlı çözme/dışa aktarma hattını birleştiren yerel öncelikli doğrusal olmayan bir video düzenleyicidir. Sınırsız video ve ses kanalı, Lift/Gamma/Gain renk tekerlekleri, `.cube` 3D LUT desteği, video kapsamları, 48 kHz çok kanallı ses mikseri, alt yazı ve EDL/FCPXML aktarımı sunar. Proje durumu atomik `.trim` JSON dosyalarında saklanır. Ayrıntılar için [triM. README](https://github.com/MOzcelik14/triM/blob/master/README.tr.md) dosyasına bakın.
+**triM.**, `egui` arayüzünü, CPU yedekli OpenGL 3.3 / GLES 3.0 önizleme birleştiricisini ve hibrit [**prisM-Engine**](https://github.com/MOzcelik14/prisM-Engine) + FFmpeg medya/dışa aktarma hattını birleştiren yerel öncelikli doğrusal olmayan bir video düzenleyicidir. Sıfır-FFmpeg yerel MP4/MOV/MKV/WebM/WAV/OGG çözümleme, kare hassasiyetinde arama, video sabitleme ve yerel dışa aktarma saf Rust tabanlı `prisM-Engine` ile çalışır; donanım hızlandırmalı FFmpeg çıktısıyla (NVENC, QSV, VAAPI, AMF, VideoToolbox, CPU) desteklenir. Sınırsız video ve ses kanalı, Lift/Gamma/Gain renk tekerlekleri, `.cube` 3D LUT desteği, video kapsamları, 48 kHz çok kanallı ses mikseri, alt yazı ve EDL/FCPXML/OTIO aktarımı sunar. Proje durumu atomik `.trim` JSON dosyalarında saklanır. Ayrıntılar için [triM. README](https://github.com/MOzcelik14/triM/blob/master/README.tr.md) dosyasına bakın.
 
 <p align="center">
   <img src="docs/assets/screenshots/trim-workspace.png" alt="triM. video düzenleyici çalışma alanı" width="860" />
@@ -188,29 +188,30 @@ cargo build --release -p prism-app
 
 | Bileşen | Ortak Temel Gereksinim | Uygulamaya Özel Notlar |
 | :--- | :--- | :--- |
-| İşletim Sistemi | 64-bit Linux (glibc 2.31+ / Ubuntu 22.04+ önerilir) veya Windows 10/11 (64-bit) | **draM.** ayrıca macOS (`arm64`) derlemeleri sunar. |
+| İşletim Sistemi | 64-bit Linux (glibc 2.31+ / Ubuntu 22.04+ önerilir), macOS (`arm64`) veya Windows 10/11 (64-bit) | Beş uygulamanın tamamı ve başlatıcı Linux, macOS ve Windows için derleme sunar. |
 | İşlemci | 64-bit çok çekirdekli işlemci | **triM.**, çok kanallı video çözme ve yazılımsal dışa aktarma için 6+ çekirdek önerir. |
 | Bellek | En az 4 GB RAM (8 GB önerilir) | **triM.** ve **beaM.** için 4K kurgu ve toplu RAW dışa aktarmada 8 GB+ önerilir. |
-| Grafik | Donanım hızlandırmalı GPU | **triM.** OpenGL 3.3 / GLES 3.0 (CPU yedekli); **beaM.** Vulkan 1.2+ (Linux/Windows) veya DirectX 12 (Windows) ister; **steM.** ve **draM.** standart masaüstü grafikleriyle çalışır. |
-| Çalışma Zamanı Bağımlılıkları | Başlatıcı için ek bağımlılık yok | **triM.** için Linux'ta `PATH` içinde `ffmpeg` ve `ffprobe` gerekir (Windows'ta dahildir); **steM.** Linux'ta ALSA/PulseAudio/PipeWire, Windows'ta WASAPI kullanır; **draM.** Unix sistemlerde doğrudan yazdırma için CUPS (`lp`/`lpr`) kullanır. |
+| Grafik | Donanım hızlandırmalı GPU | **triM.** OpenGL 3.3 / GLES 3.0 (CPU yedekli); **beaM.** Vulkan 1.2+ (Linux/Windows) veya DirectX 12 (Windows) ister; **steM.**, **draM.** ve **jaM.** standart masaüstü grafikleriyle çalışır. |
+| Çalışma Zamanı Bağımlılıkları | Başlatıcı için ek bağımlılık yok | **triM.**, yerel olarak **prisM-Engine** kullanır; genişletilmiş formatlar ve donanım kodlayıcılar için Linux'ta isteğe bağlı `ffmpeg`/`ffprobe` kullanır (Windows'ta dahildir). **steM.** ve **jaM.** Linux'ta ALSA/PulseAudio/PipeWire, Windows'ta WASAPI, macOS'ta CoreAudio kullanır; **draM.** Unix sistemlerde doğrudan yazdırma için CUPS (`lp`/`lpr`) kullanır. |
 
 ## Ortak Kurallar ve Standartlar
 
-- **Cargo workspace yapısı**: Beş deponun tamamı `crates/` altında etki alanı, motor/format, yerelleştirme ve `eframe`/`egui` uygulama paketlerine ayrılmış Rust 2021 çalışma alanları kullanır.
-- **Yerelleştirme mimarisi**: Arayüz metinleri Fluent `.ftl` dosyalarında (`en.ftl` ve `tr.ftl`) tutulur ve otomatik testlerle anahtar eşliği doğrulanır.
+- **Cargo workspace yapısı**: Altı deponun tamamı `crates/` altında etki alanı, motor/format, yerelleştirme ve `eframe`/`egui` uygulama paketlerine ayrılmış Rust çalışma alanları kullanır.
+- **Yerelleştirme mimarisi**: Arayüz metinleri Fluent `.ftl` dosyalarında (`en.ftl` ve `tr.ftl`) tutulur ve otomatik testlerle anahtar eşliği doğrulanır (**jaM.** içinde gömülü TR/EN tabloları kullanılır).
 - **Klavye kısayolları**: Masaüstü uygulamaları standart kısayol düzenini takip eder (`Ctrl+S` kaydet, `Ctrl+Z` / `Ctrl+Y` geri al/yinele, `Ctrl+F` bul, uygun uygulamalarda `Ctrl+,` ayarlar).
-- **Anlamsal sürümleme**: Tüm depolar `MAJOR.MINOR.PATCH` sürümlemesini ve çoklu platform GitHub Actions yayın iş akışlarını tetikleyen `v*` Git etiketlerini kullanır.
+- **Takvim tabanlı sürümleme (CalVer)**: Tüm depolar `YYYY.M.PATCH` (ör. `v2027.1.0`) sürümlemesini ve çoklu platform GitHub Actions yayın iş akışlarını tetikleyen `v*` Git etiketlerini kullanır.
 - **Commit kuralı**: Depolar boyunca Conventional Commits ön ekleri (`feat:`, `fix:`, `docs:`, `chore:`, `style:`) kullanılır.
 
 ## Yol Haritası
 
 Her bileşen kendi yol haritasını ilgili deposunda takip eder:
 
-- **prisM. Suite (Başlatıcı)**: Katalog yönetimi, SHA-256 ve Ed25519 doğrulaması, atomik sembolik bağlar, geri alma, Linux `.desktop` entegrasyonu, öz güncelleme ve tepkisel arayüz yenileme `v1.2.0` ile tamamlanmıştır. Süregelen bakım paketleme ve sürüm senkronizasyonunu kapsar.
-- **triM.**: `ROADMAP.md` içinde takip edilen sıradaki işler özelleştirilebilir kısayollar, Wayland kesirli ölçekleme hizalaması, içerik adresli disk önbelleği temizliği ve eğriler/HSL nitelendirici için GLSL gölgelendirici geçişidir.
-- **steM.**: Çok kanallı düzenleme, DSP zincirleri, spektral onarım ve mastering analizi `v0.6.1` ile sunulmuştur; kalan doğrulama adımı fiziksel Linux PipeWire, JACK ve ALSA donanım testleridir.
-- **beaM.**: `v1.2.6` sürümüne kadar olan kilometre taşları tamamlanmıştır; sonraki adımlar `rawler` üzerinden daha geniş kamera RAW desteği, ek yerelleştirmeler ve performans iyileştirmeleridir.
-- **draM.**: `ROADMAP.md` içindeki planlanan 12 maddenin tamamı `v1.0.0` ile yayınlanmıştır; yeni geliştirmeler GitHub Issues üzerinden planlanmaktadır.
+- **prisM. Suite (Başlatıcı)**: Katalog yönetimi, SHA-256 ve Ed25519 doğrulaması, atomik sembolik bağlar, geri alma, Linux `.desktop` entegrasyonu, Son Projeler merkezi, CLI alt komutları, zorunlu `SHA256SUMS` doğrulamalı öz güncelleme ve tepkisel arayüz yenileme `v2027.1.0` ile sunulmuştur.
+- **triM.**: Hibrit **prisM-Engine** + FFmpeg hattı `v2027.1.0` ile sunulmuştur; `ROADMAP.md` içinde takip edilen sıradaki işler özelleştirilebilir kısayollar, Wayland kesirli ölçekleme hizalaması, içerik adresli disk önbelleği temizliği ve eğriler/HSL nitelendirici için GLSL gölgelendirici geçişidir.
+- **steM.**: Çok kanallı düzenleme, DSP zincirleri, spektral onarım ve mastering analizi `v2027.1.0` ile sunulmuştur; kalan doğrulama adımı fiziksel Linux PipeWire, JACK ve ALSA donanım testleridir.
+- **beaM.**: GPU RAW işleme, yerel SQLite katalog ve dışa aktarma hattı `v2027.1.0` ile sunulmuştur; sonraki adımlar `rawler` üzerinden daha geniş kamera RAW desteği, ek yerelleştirmeler ve performans iyileştirmeleridir.
+- **draM.**: `ROADMAP.md` içindeki planlanan 12 maddenin tamamı `v2027.1.0` ile sunulmuştur; yeni geliştirmeler GitHub Issues üzerinden planlanmaktadır.
+- **jaM.**: Saf Rust pattern tabanlı DAW (Channel Rack, Piano Roll, Playlist, Mixer, Automation Clips, 5 yerleşik prosedürel demo şarkı, TR/EN arayüz) `v2027.1.0` sürümüyle aktif geliştirme aşamasındadır.
 
 ## Sık Sorulan Sorular
 
