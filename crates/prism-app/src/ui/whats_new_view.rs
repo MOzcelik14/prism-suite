@@ -6,16 +6,17 @@ use egui_commonmark::CommonMarkViewer;
 
 use crate::app::PrismApp;
 use crate::theme::{
-    ACCENT_INDIGO, BG_SURFACE, BG_SURFACE_ELEVATED, BORDER_SUBTLE, TEXT_MUTED, TEXT_PRIMARY,
+    ACCENT_INDIGO, BG_SURFACE, BG_SURFACE_ELEVATED, BORDER_SUBTLE, R_CARD, R_TAG, TEXT_MUTED,
+    TEXT_PRIMARY,
 };
 
 pub fn render_whats_new_view(app: &mut PrismApp, ui: &mut Ui) {
     let total_width = ui.available_width();
-    let max_content_width = 920.0_f32;
-    let content_width = (total_width - 48.0).min(max_content_width).max(320.0);
-    let side_pad = ((total_width - content_width) * 0.5).max(24.0);
+    let max_content_width = 960.0_f32;
+    let content_width = (total_width - 40.0).min(max_content_width).max(320.0);
+    let side_pad = ((total_width - content_width) * 0.5).max(20.0);
 
-    ui.add_space(22.0);
+    ui.add_space(16.0);
 
     ui.horizontal(|ui| {
         ui.add_space(side_pad);
@@ -24,26 +25,29 @@ pub fn render_whats_new_view(app: &mut PrismApp, ui: &mut Ui) {
 
             ui.label(
                 RichText::new(app.i18n.text("whats-new-title"))
-                    .size(20.0)
+                    .size(26.0)
                     .strong()
                     .color(TEXT_PRIMARY),
             );
+            ui.add_space(2.0);
             ui.label(
                 RichText::new(app.i18n.text("whats-new-subtitle"))
-                    .size(12.0)
+                    .size(12.5)
                     .color(TEXT_MUTED),
             );
 
-            ui.add_space(18.0);
+            ui.add_space(16.0);
+            ui.separator();
+            ui.add_space(20.0);
 
             if app.discovered_releases.is_empty() {
                 egui::Frame::none()
                     .fill(BG_SURFACE)
                     .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                    .rounding(Rounding::same(10.0))
-                    .inner_margin(egui::Margin::symmetric(24.0, 40.0))
+                    .rounding(Rounding::same(R_CARD))
+                    .inner_margin(egui::Margin::symmetric(24.0, 44.0))
                     .show(ui, |ui| {
-                        ui.set_width(content_width);
+                        ui.set_width(content_width - 48.0);
                         ui.vertical_centered(|ui| {
                             ui.label(
                                 RichText::new(app.i18n.text("whats-new-no-releases"))
@@ -60,7 +64,7 @@ pub fn render_whats_new_view(app: &mut PrismApp, ui: &mut Ui) {
                 egui::Frame::none()
                     .fill(BG_SURFACE)
                     .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                    .rounding(Rounding::same(10.0))
+                    .rounding(Rounding::same(R_CARD))
                     .inner_margin(egui::Margin::symmetric(20.0, 16.0))
                     .show(ui, |ui| {
                         ui.set_width(content_width - 40.0);
@@ -68,23 +72,24 @@ pub fn render_whats_new_view(app: &mut PrismApp, ui: &mut Ui) {
                         ui.horizontal(|ui| {
                             ui.label(
                                 RichText::new(&app_name)
-                                    .size(16.0)
+                                    .size(17.5)
                                     .strong()
                                     .color(TEXT_PRIMARY),
                             );
 
-                            ui.add_space(4.0);
+                            ui.add_space(6.0);
 
                             egui::Frame::none()
                                 .fill(ACCENT_INDIGO.linear_multiply(0.16))
-                                .stroke(Stroke::new(1.0_f32, ACCENT_INDIGO.linear_multiply(0.35)))
-                                .rounding(Rounding::same(5.0))
+                                .stroke(Stroke::new(1.0_f32, ACCENT_INDIGO.linear_multiply(0.45)))
+                                .rounding(Rounding::same(R_TAG))
                                 .inner_margin(egui::Margin::symmetric(7.0, 2.0))
                                 .show(ui, |ui| {
                                     ui.label(
                                         RichText::new(format!("v{}", release.version))
                                             .size(11.0)
                                             .strong()
+                                            .monospace()
                                             .color(ACCENT_INDIGO),
                                     );
                                 });
@@ -94,12 +99,14 @@ pub fn render_whats_new_view(app: &mut PrismApp, ui: &mut Ui) {
                                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                                     egui::Frame::none()
                                         .fill(BG_SURFACE_ELEVATED)
-                                        .rounding(Rounding::same(4.0))
-                                        .inner_margin(egui::Margin::symmetric(6.0, 2.0))
+                                        .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
+                                        .rounding(Rounding::same(R_TAG))
+                                        .inner_margin(egui::Margin::symmetric(7.0, 2.0))
                                         .show(ui, |ui| {
                                             ui.label(
                                                 RichText::new(short_date)
-                                                    .size(11.0)
+                                                    .size(10.5)
+                                                    .monospace()
                                                     .color(TEXT_MUTED),
                                             );
                                         });

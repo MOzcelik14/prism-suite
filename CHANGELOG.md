@@ -2,6 +2,15 @@
 
 All notable changes to **prisM. Suite** are documented in this file.
 
+## [v2027.1.1] - 2027-01-01
+
+### Changed
+- **Sharp Obsidian UI Redesign**: Overhauled `prism-app` (`theme.rs`, sidebar, apps grid, recent projects, what's new, and modals) with a crisp architectural carbon/obsidian neutral palette, sharp corners (`0px`–`2px` radius tokens), bolder typography hierarchy (`26px` page headers, `19px` card titles, monospace metadata/version tags), flush `3px` top accent bars on app cards, and a rectangular architectural toggle switch.
+- Updated `triM.` capability chip from `FFmpeg 7` to `prisM-Engine`, updated `jaM.` chip to `Pure Rust DAW` / `Saf Rust DAW`, and listed all 5 apps in the About dialog ecosystem row.
+
+### Fixed
+- **Download Resilience (`prism-net`)**: Replaced the global 180-second total request timeout with `connect_timeout(20s)` and `read_timeout(60s)`, added automatic retry with HTTP `Range` resume (`206 Partial Content` + `200 OK` fallback, up to 3 attempts), and surfaced full error source chains for clearer diagnostics on slow or interrupted GitHub CDN transfers.
+
 ## [v2027.1.0] - 2027-01-01
 
 ### Added

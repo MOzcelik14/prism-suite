@@ -8,7 +8,8 @@ use crate::app::{ActiveTab, PrismApp};
 use crate::icons::draw_suite_logo;
 use crate::theme::{
     ACCENT_CYAN, ACCENT_INDIGO, BG_SIDEBAR, BG_SURFACE, BG_SURFACE_ELEVATED, BG_SURFACE_HOVER,
-    BORDER_SUBTLE, TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY,
+    BORDER_STRONG, BORDER_SUBTLE, R_CONTROL, R_NONE, R_TAG, TEXT_MUTED, TEXT_PRIMARY,
+    TEXT_SECONDARY,
 };
 use crate::ui::vector_icons::{
     draw_apps_grid_icon, draw_info_icon, draw_notes_icon, draw_recent_icon, draw_refresh_icon,
@@ -16,57 +17,61 @@ use crate::ui::vector_icons::{
 };
 
 pub fn render_sidebar(app: &mut PrismApp, ctx: &egui::Context) {
-    let logo_tex = app.suite_logo_texture(ctx, 32.0);
+    let logo_tex = app.suite_logo_texture(ctx, 34.0);
     let (all_cnt, _, upd_cnt) = app.app_counts();
 
     egui::SidePanel::left("suite_sidebar")
         .resizable(false)
-        .exact_width(224.0)
+        .exact_width(232.0)
         .frame(
             egui::Frame::none()
                 .fill(BG_SIDEBAR)
-                .inner_margin(egui::Margin::symmetric(16.0, 18.0))
+                .inner_margin(egui::Margin::symmetric(16.0, 20.0))
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE)),
         )
         .show(ctx, |ui| {
             ui.with_layout(Layout::top_down(Align::Min), |ui| {
-                // Brand Header
+                // Brand Lockup
                 ui.horizontal(|ui| {
                     if let Some(tex_id) = logo_tex {
-                        ui.image((tex_id, vec2(32.0, 32.0)));
+                        ui.image((tex_id, vec2(34.0, 34.0)));
                     } else {
                         let (logo_rect, _) =
-                            ui.allocate_exact_size(vec2(32.0, 32.0), Sense::hover());
+                            ui.allocate_exact_size(vec2(34.0, 34.0), Sense::hover());
                         draw_suite_logo(ui.painter(), logo_rect);
                     }
 
-                    ui.add_space(6.0);
+                    ui.add_space(8.0);
 
                     ui.vertical(|ui| {
                         ui.horizontal(|ui| {
-                            ui.spacing_mut().item_spacing.x = 4.0;
+                            ui.spacing_mut().item_spacing.x = 5.0;
                             ui.label(
                                 RichText::new(LAUNCHER_DISPLAY_NAME)
-                                    .size(17.0)
+                                    .size(18.0)
                                     .strong()
                                     .color(TEXT_PRIMARY),
                             );
                             ui.label(
-                                RichText::new("Suite")
-                                    .size(17.0)
+                                RichText::new("SUITE")
+                                    .size(12.0)
                                     .strong()
+                                    .monospace()
                                     .color(ACCENT_INDIGO),
                             );
                         });
                         ui.label(
                             RichText::new(format!("v{}", SUITE_VERSION))
                                 .size(10.5)
+                                .monospace()
                                 .color(TEXT_MUTED),
                         );
                     });
                 });
 
-                ui.add_space(24.0);
+                ui.add_space(20.0);
+                ui.separator();
+                ui.add_space(16.0);
 
                 // Primary Navigation
                 let nav_w = ui.available_width();
@@ -125,7 +130,12 @@ pub fn render_sidebar(app: &mut PrismApp, ctx: &egui::Context) {
 
                 // Version & license footer inside sidebar
                 ui.horizontal(|ui| {
-                    ui.label(RichText::new(SUITE_LICENSE).size(10.5).color(TEXT_MUTED));
+                    ui.label(
+                        RichText::new(SUITE_LICENSE)
+                            .size(10.0)
+                            .monospace()
+                            .color(TEXT_MUTED),
+                    );
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if ui
                             .hyperlink_to(
@@ -197,7 +207,7 @@ fn nav_item(
     selected: bool,
     draw_icon: impl FnOnce(&egui::Painter, egui::Rect, Color32),
 ) -> bool {
-    let height = 36.0;
+    let height = 38.0;
     let (rect, resp) = ui.allocate_exact_size(vec2(width, height), Sense::click());
     let hovered = resp.hovered();
 
@@ -210,21 +220,21 @@ fn nav_item(
     };
 
     let border = if selected {
+        Stroke::new(1.0_f32, BORDER_STRONG)
+    } else if hovered {
         Stroke::new(1.0_f32, BORDER_SUBTLE)
     } else {
         Stroke::NONE
     };
 
-    ui.painter().rect(rect, Rounding::same(8.0), bg, border);
+    ui.painter()
+        .rect(rect, Rounding::same(R_CONTROL), bg, border);
 
-    // Subtle left indicator bar when selected
+    // Bold sharp left accent rail when selected
     if selected {
-        let bar_rect = egui::Rect::from_min_size(
-            egui::pos2(rect.left() + 2.0, rect.top() + 8.0),
-            vec2(3.0, height - 16.0),
-        );
+        let bar_rect = egui::Rect::from_min_size(rect.min, vec2(3.0, height));
         ui.painter()
-            .rect_filled(bar_rect, Rounding::same(1.5), ACCENT_INDIGO);
+            .rect_filled(bar_rect, Rounding::same(R_NONE), ACCENT_INDIGO);
     }
 
     let icon_color = if selected {
@@ -249,41 +259,45 @@ fn nav_item(
 
     let galley = ui.painter().layout_no_wrap(
         label.to_string(),
-        egui::FontId::proportional(13.0),
+        egui::FontId::proportional(13.5),
         text_color,
     );
     ui.painter().galley(
-        egui::pos2(rect.left() + 36.0, rect.center().y - galley.size().y * 0.5),
+        egui::pos2(rect.left() + 38.0, rect.center().y - galley.size().y * 0.5),
         galley,
         text_color,
     );
 
     if let Some(badge_text) = badge {
-        let badge_galley = ui.painter().layout_no_wrap(
-            badge_text,
-            egui::FontId::proportional(10.5),
-            if selected { ACCENT_CYAN } else { TEXT_MUTED },
-        );
-        let bw = (badge_galley.size().x + 12.0).max(22.0);
+        let badge_fg = if selected { ACCENT_CYAN } else { TEXT_MUTED };
+        let badge_galley =
+            ui.painter()
+                .layout_no_wrap(badge_text, egui::FontId::monospace(10.5), badge_fg);
+        let bw = (badge_galley.size().x + 10.0).max(22.0);
         let bh = 18.0;
         let badge_rect = egui::Rect::from_center_size(
             egui::pos2(rect.right() - 10.0 - bw * 0.5, rect.center().y),
             vec2(bw, bh),
         );
         let badge_bg = if selected {
-            ACCENT_INDIGO.linear_multiply(0.22)
+            ACCENT_INDIGO.linear_multiply(0.24)
         } else {
             BG_SURFACE_HOVER
         };
+        let badge_stroke = if selected {
+            Stroke::new(1.0_f32, ACCENT_INDIGO.linear_multiply(0.55))
+        } else {
+            Stroke::new(1.0_f32, BORDER_SUBTLE)
+        };
         ui.painter()
-            .rect_filled(badge_rect, Rounding::same(9.0), badge_bg);
+            .rect(badge_rect, Rounding::same(R_TAG), badge_bg, badge_stroke);
         ui.painter().galley(
             egui::pos2(
                 badge_rect.center().x - badge_galley.size().x * 0.5,
                 badge_rect.center().y - badge_galley.size().y * 0.5,
             ),
             badge_galley,
-            TEXT_PRIMARY,
+            badge_fg,
         );
     }
 
@@ -297,7 +311,7 @@ fn utility_button(
     enabled: bool,
     draw_icon: impl FnOnce(&egui::Painter, egui::Rect, Color32),
 ) -> bool {
-    let height = 32.0;
+    let height = 34.0;
     let sense = if enabled {
         Sense::click()
     } else {
@@ -311,7 +325,13 @@ fn utility_button(
     } else {
         Color32::TRANSPARENT
     };
-    ui.painter().rect_filled(rect, Rounding::same(7.0), bg);
+    let border = if hovered {
+        Stroke::new(1.0_f32, BORDER_SUBTLE)
+    } else {
+        Stroke::NONE
+    };
+    ui.painter()
+        .rect(rect, Rounding::same(R_CONTROL), bg, border);
 
     let fg = if !enabled {
         TEXT_MUTED.linear_multiply(0.6)
@@ -331,7 +351,7 @@ fn utility_button(
         ui.painter()
             .layout_no_wrap(label.to_string(), egui::FontId::proportional(12.5), fg);
     ui.painter().galley(
-        egui::pos2(rect.left() + 32.0, rect.center().y - galley.size().y * 0.5),
+        egui::pos2(rect.left() + 34.0, rect.center().y - galley.size().y * 0.5),
         galley,
         fg,
     );

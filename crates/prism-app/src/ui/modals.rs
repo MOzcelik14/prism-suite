@@ -20,8 +20,9 @@ use prism_install::InstallationManager;
 use crate::app::PrismApp;
 use crate::icons::{draw_app_icon, draw_suite_logo};
 use crate::theme::{
-    ACCENT_AMBER, ACCENT_CYAN, ACCENT_EMERALD, ACCENT_INDIGO, ACCENT_RED, BG_SURFACE,
-    BG_SURFACE_ELEVATED, BORDER_STRONG, BORDER_SUBTLE, TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY,
+    ACCENT_AMBER, ACCENT_CYAN, ACCENT_EMERALD, ACCENT_INDIGO, ACCENT_RED, BG_SIDEBAR, BG_SURFACE,
+    BG_SURFACE_ELEVATED, BORDER_STRONG, BORDER_SUBTLE, R_CARD, R_CONTROL, R_TAG, R_WINDOW,
+    TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY,
 };
 use crate::ui::apps_view::render_card_status_capsule;
 use crate::ui::vector_icons::{draw_rollback_icon, draw_settings_icon};
@@ -60,7 +61,7 @@ pub fn render_details_window(app: &mut PrismApp, ctx: &egui::Context, app_id: Ap
         ui.horizontal(|ui| {
             let icon_size = vec2(52.0, 52.0);
             if let Some(tex) = app.app_textures.get(&entry.id) {
-                ui.add(egui::Image::new((tex.id(), icon_size)).rounding(Rounding::same(10.0)));
+                ui.add(egui::Image::new((tex.id(), icon_size)).rounding(Rounding::same(R_CONTROL)));
             } else {
                 let (icon_rect, _) = ui.allocate_exact_size(icon_size, Sense::hover());
                 draw_app_icon(ui.painter(), icon_rect, entry.id);
@@ -94,7 +95,7 @@ pub fn render_details_window(app: &mut PrismApp, ctx: &egui::Context, app_id: Ap
         egui::Frame::none()
             .fill(BG_SURFACE)
             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-            .rounding(Rounding::same(8.0))
+            .rounding(Rounding::same(R_CARD))
             .inner_margin(egui::Margin::symmetric(12.0, 8.0))
             .show(ui, |ui| {
                 ui.horizontal(|ui| {
@@ -132,7 +133,7 @@ pub fn render_details_window(app: &mut PrismApp, ctx: &egui::Context, app_id: Ap
             egui::Frame::none()
                 .fill(BG_SURFACE)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(8.0))
+                .rounding(Rounding::same(R_CARD))
                 .inner_margin(egui::Margin::symmetric(12.0, 8.0))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
@@ -157,7 +158,7 @@ pub fn render_details_window(app: &mut PrismApp, ctx: &egui::Context, app_id: Ap
                             )
                             .fill(BG_SURFACE_ELEVATED)
                             .stroke(Stroke::new(1.0_f32, BORDER_STRONG))
-                            .rounding(Rounding::same(6.0));
+                            .rounding(Rounding::same(R_CONTROL));
 
                             if ui.add_enabled(!is_running, rollback_btn).clicked() {
                                 app.trigger_rollback(entry.id);
@@ -173,7 +174,7 @@ pub fn render_details_window(app: &mut PrismApp, ctx: &egui::Context, app_id: Ap
             egui::Frame::none()
                 .fill(BG_SURFACE)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(8.0))
+                .rounding(Rounding::same(R_CARD))
                 .inner_margin(egui::Margin::symmetric(12.0, 8.0))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
@@ -242,7 +243,7 @@ pub fn render_details_window(app: &mut PrismApp, ctx: &egui::Context, app_id: Ap
                 )
                 .fill(BG_SURFACE_ELEVATED)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(76.0, 32.0));
 
                 if ui.add(close_btn).clicked() {
@@ -276,7 +277,7 @@ fn render_modal_app_actions(
                         .color(Color32::WHITE),
                 )
                 .fill(ACCENT_INDIGO)
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(104.0, 32.0));
 
                 if ui.add(btn).clicked() {
@@ -290,7 +291,7 @@ fn render_modal_app_actions(
                 )
                 .fill(ACCENT_CYAN.linear_multiply(0.10))
                 .stroke(Stroke::new(1.0_f32, ACCENT_CYAN.linear_multiply(0.35)))
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(120.0, 32.0));
 
                 if ui.add(btn).clicked() {
@@ -306,7 +307,7 @@ fn render_modal_app_actions(
             )
             .fill(ACCENT_CYAN.linear_multiply(0.10))
             .stroke(Stroke::new(1.0_f32, ACCENT_CYAN.linear_multiply(0.35)))
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(120.0, 32.0));
 
             if ui.add(btn).clicked() {
@@ -321,7 +322,7 @@ fn render_modal_app_actions(
                     .color(Color32::WHITE),
             )
             .fill(ACCENT_EMERALD)
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(100.0, 32.0));
 
             if ui.add(launch_btn).clicked() {
@@ -335,7 +336,7 @@ fn render_modal_app_actions(
             )
             .fill(BG_SURFACE_ELEVATED)
             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(84.0, 32.0));
 
             if ui.add(uninstall_btn).clicked() {
@@ -351,7 +352,7 @@ fn render_modal_app_actions(
                     .color(Color32::WHITE),
             )
             .fill(ACCENT_AMBER)
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(100.0, 32.0));
 
             let rel_clone = latest_release.clone();
@@ -366,7 +367,7 @@ fn render_modal_app_actions(
             )
             .fill(BG_SURFACE_ELEVATED)
             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(84.0, 32.0));
 
             if ui.add(launch_btn).clicked() {
@@ -380,7 +381,7 @@ fn render_modal_app_actions(
             )
             .fill(BG_SURFACE_ELEVATED)
             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(84.0, 32.0));
 
             if ui.add(uninstall_btn).clicked() {
@@ -416,7 +417,7 @@ fn render_modal_app_actions(
             )
             .fill(ACCENT_EMERALD.linear_multiply(0.12))
             .stroke(Stroke::new(1.0_f32, ACCENT_EMERALD.linear_multiply(0.35)))
-            .rounding(Rounding::same(6.0))
+            .rounding(Rounding::same(R_CONTROL))
             .min_size(vec2(96.0, 32.0));
             ui.add_enabled(false, running_btn);
         }
@@ -473,7 +474,7 @@ pub fn render_uninstall_dialog(app: &mut PrismApp, ctx: &egui::Context, app_id: 
                         .color(Color32::WHITE),
                 )
                 .fill(ACCENT_RED)
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(90.0, 30.0));
 
                 if ui.add(confirm_btn).clicked() {
@@ -487,7 +488,7 @@ pub fn render_uninstall_dialog(app: &mut PrismApp, ctx: &egui::Context, app_id: 
                 )
                 .fill(BG_SURFACE_ELEVATED)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(80.0, 30.0));
 
                 if ui.add(cancel_btn).clicked() {
@@ -504,8 +505,9 @@ pub fn render_uninstall_dialog(app: &mut PrismApp, ctx: &egui::Context, app_id: 
 fn settings_section_header(ui: &mut Ui, title: &str) {
     ui.label(
         RichText::new(title.to_uppercase())
-            .size(11.0_f32)
+            .size(10.5_f32)
             .strong()
+            .monospace()
             .color(TEXT_MUTED),
     );
     ui.add_space(6.0_f32);
@@ -514,7 +516,7 @@ fn settings_section_header(ui: &mut Ui, title: &str) {
 fn settings_card(ui: &mut Ui, add_contents: impl FnOnce(&mut Ui)) {
     egui::Frame::none()
         .fill(BG_SURFACE)
-        .rounding(Rounding::same(10.0))
+        .rounding(Rounding::same(R_CARD))
         .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
         .inner_margin(egui::Margin::symmetric(16.0_f32, 14.0_f32))
         .show(ui, |ui| {
@@ -543,16 +545,21 @@ fn render_toggle_switch(ui: &mut Ui, checked: &mut bool) -> bool {
         } else {
             Stroke::new(1.0_f32, BORDER_STRONG)
         };
-        let radius = rect.height() * 0.5_f32;
-        ui.painter().rect(rect, radius, fill, stroke);
+        ui.painter()
+            .rect(rect, Rounding::same(R_CONTROL), fill, stroke);
 
-        let knob_radius = radius - 3.0_f32;
-        let knob_x = egui::lerp((rect.left() + radius)..=(rect.right() - radius), how_on);
-        ui.painter().circle_filled(
-            egui::pos2(knob_x, rect.center().y),
-            knob_radius,
-            Color32::WHITE,
+        let pad = 3.0_f32;
+        let knob_size = rect.height() - pad * 2.0_f32;
+        let knob_left = egui::lerp(
+            (rect.left() + pad)..=(rect.right() - pad - knob_size),
+            how_on,
         );
+        let knob_rect = egui::Rect::from_min_size(
+            egui::pos2(knob_left, rect.top() + pad),
+            vec2(knob_size, knob_size),
+        );
+        ui.painter()
+            .rect_filled(knob_rect, Rounding::same(R_TAG), Color32::WHITE);
     }
 
     changed
@@ -579,19 +586,23 @@ fn segmented_pill(
     active_fill: Color32,
     width: f32,
 ) -> bool {
-    let btn = Button::new(RichText::new(label).size(12.0_f32).color(if active {
-        Color32::WHITE
+    let text = if active {
+        RichText::new(label)
+            .size(12.0_f32)
+            .strong()
+            .color(Color32::WHITE)
     } else {
-        TEXT_SECONDARY
-    }))
-    .fill(if active {
-        active_fill
-    } else {
-        Color32::TRANSPARENT
-    })
-    .stroke(Stroke::NONE)
-    .rounding(Rounding::same(5.0))
-    .min_size(vec2(width, 26.0_f32));
+        RichText::new(label).size(12.0_f32).color(TEXT_SECONDARY)
+    };
+    let btn = Button::new(text)
+        .fill(if active {
+            active_fill
+        } else {
+            Color32::TRANSPARENT
+        })
+        .stroke(Stroke::NONE)
+        .rounding(Rounding::same(R_TAG))
+        .min_size(vec2(width, 26.0_f32));
 
     ui.add(btn).clicked() && !active
 }
@@ -621,9 +632,9 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
         .fixed_size(vec2(520.0_f32, 0.0_f32))
         .frame(
             egui::Frame::window(&ctx.style())
-                .fill(Color32::from_rgb(20, 22, 29))
+                .fill(BG_SIDEBAR)
                 .stroke(Stroke::new(1.0_f32, BORDER_STRONG))
-                .rounding(Rounding::same(12.0))
+                .rounding(Rounding::same(R_WINDOW))
                 .inner_margin(egui::Margin::symmetric(20.0_f32, 16.0_f32)),
         )
         .show(ctx, |ui| {
@@ -646,7 +657,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                         egui::Frame::none()
                             .fill(BG_SURFACE_ELEVATED)
                             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                            .rounding(Rounding::same(7.0))
+                            .rounding(Rounding::same(R_CONTROL))
                             .inner_margin(egui::Margin::same(3.0_f32))
                             .show(ui, |ui| {
                                 ui.spacing_mut().item_spacing.x = 3.0_f32;
@@ -690,7 +701,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                         egui::Frame::none()
                             .fill(BG_SURFACE_ELEVATED)
                             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                            .rounding(Rounding::same(7.0))
+                            .rounding(Rounding::same(R_CONTROL))
                             .inner_margin(egui::Margin::same(3.0_f32))
                             .show(ui, |ui| {
                                 ui.spacing_mut().item_spacing.x = 3.0_f32;
@@ -752,7 +763,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                 egui::Frame::none()
                     .fill(BG_SURFACE_ELEVATED)
                     .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                    .rounding(Rounding::same(7.0))
+                    .rounding(Rounding::same(R_CONTROL))
                     .inner_margin(egui::Margin::same(3.0_f32))
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());
@@ -825,7 +836,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                         egui::Frame::none()
                             .fill(BG_SURFACE_ELEVATED)
                             .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                            .rounding(Rounding::same(7.0))
+                            .rounding(Rounding::same(R_CONTROL))
                             .inner_margin(egui::Margin::symmetric(4.0_f32, 2.0_f32))
                             .show(ui, |ui| {
                                 ui.spacing_mut().item_spacing.x = 6.0_f32;
@@ -917,7 +928,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                             .color(Color32::WHITE),
                     )
                     .fill(ACCENT_INDIGO)
-                    .rounding(Rounding::same(6.0))
+                    .rounding(Rounding::same(R_CONTROL))
                     .min_size(vec2(78.0_f32, 30.0_f32));
 
                     if ui.add(save_dir_btn).clicked() {
@@ -963,7 +974,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                         )
                         .fill(BG_SURFACE_ELEVATED)
                         .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                        .rounding(Rounding::same(6.0))
+                        .rounding(Rounding::same(R_CONTROL))
                         .min_size(vec2(110.0_f32, 30.0_f32));
 
                         if ui.add(clear_btn).clicked() {
@@ -991,7 +1002,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                 )
                 .fill(BG_SURFACE_ELEVATED)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(0.0_f32, 32.0_f32));
 
                 if ui.add(reset_btn).clicked() {
@@ -1010,7 +1021,7 @@ pub fn render_settings_window(app: &mut PrismApp, ctx: &egui::Context) {
                             .color(Color32::WHITE),
                     )
                     .fill(ACCENT_INDIGO)
-                    .rounding(Rounding::same(6.0))
+                    .rounding(Rounding::same(R_CONTROL))
                     .min_size(vec2(92.0_f32, 32.0_f32));
 
                     if ui.add(close_btn).clicked() {
@@ -1070,7 +1081,7 @@ pub fn render_about_window(app: &mut PrismApp, ctx: &egui::Context) {
                 egui::Frame::none()
                     .fill(ACCENT_CYAN.linear_multiply(0.10))
                     .stroke(Stroke::new(1.0_f32, ACCENT_CYAN.linear_multiply(0.32)))
-                    .rounding(Rounding::same(12.0))
+                    .rounding(Rounding::same(R_TAG))
                     .inner_margin(egui::Margin::symmetric(10.0, 4.0))
                     .show(ui, |ui| {
                         ui.label(
@@ -1086,7 +1097,7 @@ pub fn render_about_window(app: &mut PrismApp, ctx: &egui::Context) {
 
             egui::Frame::none()
                 .fill(BG_SURFACE)
-                .rounding(Rounding::same(8.0))
+                .rounding(Rounding::same(R_CARD))
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
                 .inner_margin(egui::Margin::symmetric(14.0, 12.0))
                 .show(ui, |ui| {
@@ -1103,7 +1114,7 @@ pub fn render_about_window(app: &mut PrismApp, ctx: &egui::Context) {
                         ),
                         (
                             app.i18n.text("about-ecosystem"),
-                            "triM. · steM. · beaM.".to_string(),
+                            "triM. · steM. · beaM. · draM. · jaM.".to_string(),
                         ),
                     ];
 
@@ -1136,7 +1147,7 @@ pub fn render_about_window(app: &mut PrismApp, ctx: &egui::Context) {
                 )
                 .fill(BG_SURFACE_ELEVATED)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(half_w, 30.0));
 
                 if ui.add(repo_btn).clicked() {
@@ -1150,7 +1161,7 @@ pub fn render_about_window(app: &mut PrismApp, ctx: &egui::Context) {
                 )
                 .fill(BG_SURFACE_ELEVATED)
                 .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
-                .rounding(Rounding::same(6.0))
+                .rounding(Rounding::same(R_CONTROL))
                 .min_size(vec2(half_w, 30.0));
 
                 if ui.add(org_btn).clicked() {
@@ -1177,7 +1188,7 @@ pub fn render_about_window(app: &mut PrismApp, ctx: &egui::Context) {
                             .color(Color32::WHITE),
                     )
                     .fill(ACCENT_INDIGO)
-                    .rounding(Rounding::same(5.0))
+                    .rounding(Rounding::same(R_CONTROL))
                     .min_size(vec2(80.0, 28.0));
 
                     if ui.add(close_btn).clicked() {

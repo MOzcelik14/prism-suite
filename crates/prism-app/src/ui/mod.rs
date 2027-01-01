@@ -14,7 +14,7 @@ use prism_core::branding::{SUITE_LICENSE, SUITE_VERSION};
 use crate::app::{ActiveTab, LauncherSelfUpdateState, PrismApp};
 use crate::theme::{
     ACCENT_EMERALD, ACCENT_INDIGO, ACCENT_RED, BG_CANVAS, BG_SIDEBAR, BG_SURFACE_ELEVATED,
-    BORDER_SUBTLE, TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY,
+    BORDER_SUBTLE, R_CARD, R_CONTROL, R_TAG, TEXT_MUTED, TEXT_PRIMARY, TEXT_SECONDARY,
 };
 use vector_icons::{draw_check_icon, draw_info_icon, draw_status_dot};
 
@@ -55,13 +55,15 @@ pub fn render_app_ui(app: &mut PrismApp, ctx: &egui::Context) {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                     ui.label(
                         RichText::new(format!("v{}", SUITE_VERSION))
-                            .size(11.5_f32)
+                            .size(11.0_f32)
+                            .monospace()
                             .color(TEXT_MUTED),
                     );
-                    ui.label(RichText::new("·").size(11.5_f32).color(TEXT_MUTED));
+                    ui.label(RichText::new("·").size(11.0_f32).color(TEXT_MUTED));
                     ui.label(
                         RichText::new(SUITE_LICENSE)
-                            .size(11.5_f32)
+                            .size(11.0_f32)
+                            .monospace()
                             .color(TEXT_MUTED),
                     );
                 });
@@ -121,9 +123,9 @@ fn render_launcher_update_banner(app: &mut PrismApp, ui: &mut Ui) {
             }
             egui::Frame::none()
                 .fill(BG_SURFACE_ELEVATED)
-                .stroke(Stroke::new(1.0_f32, ACCENT_INDIGO))
-                .rounding(Rounding::same(10.0_f32))
-                .inner_margin(egui::Margin::symmetric(16.0_f32, 11.0_f32))
+                .stroke(Stroke::new(1.5_f32, ACCENT_INDIGO))
+                .rounding(Rounding::same(R_CARD))
+                .inner_margin(egui::Margin::symmetric(16.0_f32, 12.0_f32))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         let (icon_rect, _) =
@@ -161,8 +163,8 @@ fn render_launcher_update_banner(app: &mut PrismApp, ui: &mut Ui) {
                                     .color(egui::Color32::WHITE),
                             )
                             .fill(ACCENT_INDIGO)
-                            .rounding(Rounding::same(7.0_f32))
-                            .min_size(vec2(96.0_f32, 28.0_f32));
+                            .rounding(Rounding::same(R_CONTROL))
+                            .min_size(vec2(100.0_f32, 30.0_f32));
                             if ui.add(update_btn).clicked() {
                                 app.trigger_launcher_self_update(*release);
                             }
@@ -174,9 +176,9 @@ fn render_launcher_update_banner(app: &mut PrismApp, ui: &mut Ui) {
         LauncherSelfUpdateState::Updating { progress } => {
             egui::Frame::none()
                 .fill(BG_SURFACE_ELEVATED)
-                .stroke(Stroke::new(1.0_f32, ACCENT_INDIGO))
-                .rounding(Rounding::same(10.0_f32))
-                .inner_margin(egui::Margin::symmetric(16.0_f32, 11.0_f32))
+                .stroke(Stroke::new(1.5_f32, ACCENT_INDIGO))
+                .rounding(Rounding::same(R_CARD))
+                .inner_margin(egui::Margin::symmetric(16.0_f32, 12.0_f32))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         ui.label(
@@ -190,12 +192,13 @@ fn render_launcher_update_banner(app: &mut PrismApp, ui: &mut Ui) {
                             ProgressBar::new(progress)
                                 .desired_width(220.0_f32)
                                 .desired_height(6.0_f32)
-                                .rounding(Rounding::same(3.0_f32))
+                                .rounding(Rounding::same(R_TAG))
                                 .fill(ACCENT_INDIGO),
                         );
                         ui.label(
                             RichText::new(format!("{}%", (progress * 100.0_f32) as u32))
                                 .size(12.0_f32)
+                                .monospace()
                                 .color(TEXT_SECONDARY),
                         );
                     });
@@ -205,9 +208,9 @@ fn render_launcher_update_banner(app: &mut PrismApp, ui: &mut Ui) {
         LauncherSelfUpdateState::Updated { version } => {
             egui::Frame::none()
                 .fill(BG_SURFACE_ELEVATED)
-                .stroke(Stroke::new(1.0_f32, ACCENT_EMERALD))
-                .rounding(Rounding::same(10.0_f32))
-                .inner_margin(egui::Margin::symmetric(16.0_f32, 11.0_f32))
+                .stroke(Stroke::new(1.5_f32, ACCENT_EMERALD))
+                .rounding(Rounding::same(R_CARD))
+                .inner_margin(egui::Margin::symmetric(16.0_f32, 12.0_f32))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         let (icon_rect, _) =
@@ -230,9 +233,9 @@ fn render_launcher_update_banner(app: &mut PrismApp, ui: &mut Ui) {
         LauncherSelfUpdateState::Error(err) => {
             egui::Frame::none()
                 .fill(BG_SURFACE_ELEVATED)
-                .stroke(Stroke::new(1.0_f32, ACCENT_RED))
-                .rounding(Rounding::same(10.0_f32))
-                .inner_margin(egui::Margin::symmetric(16.0_f32, 11.0_f32))
+                .stroke(Stroke::new(1.5_f32, ACCENT_RED))
+                .rounding(Rounding::same(R_CARD))
+                .inner_margin(egui::Margin::symmetric(16.0_f32, 12.0_f32))
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
                         ui.label(RichText::new(&err).size(12.5_f32).color(ACCENT_RED));
