@@ -93,7 +93,7 @@ Every application in the suite operates as a standalone native binary with direc
 
 ### jaM.
 
-**jaM.** is a pattern-based music production studio and beatmaker built on [LoopCraft](https://github.com/storytold/loopcraft) (`MIT OR Apache-2.0`) in Rust with `wgpu` and `egui`. It includes a step sequencer, piano roll, playlist with audio stretching and fine snap-to-grid subdivisions, mixer, drum pads with per-pad mixer routing, CLAP/VST3 plugin hosting, and embedded English/Turkish localization. See the [jaM. README](https://github.com/MOzcelik14/jaM/blob/main/README.md) for full details.
+**jaM.** is a lightweight, native pattern-based music production studio and beatmaker inspired by FL Studio and written from scratch in pure Rust with `eframe`/`egui` (`glow`), `cpal`, `ringbuf`, `symphonia`, and `hound`. It runs as a standalone binary with zero Electron or telemetry, includes built-in demo projects, and features embedded English/Turkish localization. See the [jaM. README](https://github.com/MOzcelik14/jaM/blob/main/README.md) for full details.
 
 <p align="center">
   <img src="docs/assets/screenshots/jam-studio.png" alt="jaM. music production studio" width="860" />
@@ -255,7 +255,7 @@ Before opening a pull request in any workspace, run `cargo fmt --check`, `cargo 
 | **steM.** (`steM`) | GNU General Public License v3.0 or later (`GPL-3.0-or-later`) | [steM LICENSE](https://github.com/MOzcelik14/steM/blob/master/LICENSE) |
 | **beaM.** (`beaM`) | GNU General Public License v3.0 only (`GPL-3.0-only`) | [beaM LICENSE](https://github.com/MOzcelik14/beaM/blob/master/LICENSE) |
 | **draM.** (`draM`) | Dual-licensed under MIT or Apache-2.0 (`MIT OR Apache-2.0`) | [draM LICENSE-MIT](https://github.com/MOzcelik14/draM/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/MOzcelik14/draM/blob/main/LICENSE-APACHE) |
-| **jaM.** (`jaM`) | Dual-licensed under MIT or Apache-2.0 (`MIT OR Apache-2.0`, based on LoopCraft) | [jaM LICENSE-MIT](https://github.com/MOzcelik14/jaM/blob/main/LICENSE-MIT) / [LICENSE-APACHE](https://github.com/MOzcelik14/jaM/blob/main/LICENSE-APACHE) |
+| **jaM.** (`jaM`) | GNU General Public License v3.0 only (`GPL-3.0-only`) | [jaM LICENSE](https://github.com/MOzcelik14/jaM/blob/main/LICENSE) |
 
 ## Acknowledgements
 
