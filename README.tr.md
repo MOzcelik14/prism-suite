@@ -53,31 +53,51 @@ Ekosistemdeki her uygulama doğrudan dosya sistemi üzerinde çalışan bağıms
 
 | Uygulama | Amaç | Durum | Son Sürüm | Platform | Depo |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **triM.** | Doğrusal olmayan video düzenleyici | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/triM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/triM/releases) | Linux, Windows | [MOzcelik14/triM](https://github.com/MOzcelik14/triM) |
-| **steM.** | Çok kanallı ses istasyonu ve dalga formu düzenleyici | Aktif geliştirme | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/steM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/steM/releases) | Linux, Windows | [MOzcelik14/steM](https://github.com/MOzcelik14/steM) |
-| **beaM.** | Tahribatsız RAW fotoğraf geliştirici ve katalog yöneticisi | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/beaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/beaM/releases) | Linux, Windows | [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM) |
+| **triM.** | Doğrusal olmayan video düzenleyici | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/triM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/triM/releases) | Linux, macOS, Windows | [MOzcelik14/triM](https://github.com/MOzcelik14/triM) |
+| **steM.** | Çok kanallı ses istasyonu ve dalga formu düzenleyici | Aktif geliştirme | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/steM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/steM/releases) | Linux, macOS, Windows | [MOzcelik14/steM](https://github.com/MOzcelik14/steM) |
+| **beaM.** | Tahribatsız RAW fotoğraf geliştirici ve katalog yöneticisi | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/beaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/beaM/releases) | Linux, macOS, Windows | [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM) |
 | **draM.** | Senaryo editörü ve PDF sayfalama aracı | Kararlı | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/draM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/draM/releases) | Linux, macOS, Windows | [MOzcelik14/draM](https://github.com/MOzcelik14/draM) |
-| **jaM.** | Pattern tabanlı müzik prodüksiyon stüdyosu ve beatmaker | Aktif geliştirme | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/jaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/jaM/releases) | Linux, Windows | [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM) |
+| **jaM.** | Pattern tabanlı müzik prodüksiyon stüdyosu ve beatmaker | Aktif geliştirme | [![Sürüm](https://img.shields.io/github/v/release/MOzcelik14/jaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/jaM/releases) | Linux, macOS, Windows | [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM) |
 
 ### triM.
 
 **triM.**, `egui` arayüzünü, CPU yedekli OpenGL 3.3 / GLES 3.0 önizleme birleştiricisini ve FFmpeg tabanlı çözme/dışa aktarma hattını birleştiren yerel öncelikli doğrusal olmayan bir video düzenleyicidir. Sınırsız video ve ses kanalı, Lift/Gamma/Gain renk tekerlekleri, `.cube` 3D LUT desteği, video kapsamları, 48 kHz çok kanallı ses mikseri, alt yazı ve EDL/FCPXML aktarımı sunar. Proje durumu atomik `.trim` JSON dosyalarında saklanır. Ayrıntılar için [triM. README](https://github.com/MOzcelik14/triM/blob/master/README.tr.md) dosyasına bakın.
 
+<p align="center">
+  <img src="docs/assets/screenshots/trim-workspace.png" alt="triM. video düzenleyici çalışma alanı" width="860" />
+</p>
+
 ### steM.
 
 **steM.**, kilitlenmeyen `cpal` / `rtrb` ses motoruyla Rust dilinde geliştirilmiş tahribatsız çok kanallı bir ses çalışma istasyonu ve örnek düzeyinde dalga formu düzenleyicisidir. 64 kanala kadar düzenleme, alt miks veriyolları, yardımcı gönderimler, gerçek zamanlı DSP zincirleri, spektral onarım ve gürültü azaltma, EBU R128 ses yüksekliği ölçümü ve çok kanallı kayıt sunar. Projeler diskteki kaynak ses dosyalarına dokunmadan okunabilir `.stem` RON dosyalarında saklanır. Ayrıntılar için [steM. README](https://github.com/MOzcelik14/steM/blob/master/README.tr.md) dosyasına bakın.
+
+<p align="center">
+  <img src="docs/assets/screenshots/stem-studio.png" alt="steM. ses çalışma istasyonu" width="860" />
+</p>
 
 ### beaM.
 
 **beaM.**, `rawler`, `wgpu` ve `moxcms` üzerine kurulu tahribatsız bir RAW fotoğraf geliştirici ve SQLite tabanlı yerel kütüphane yöneticisidir. Görüntü işleme, modüler WGSL gölgelendiricileri üzerinden 32-bit kayan noktalı Lineer Rec.2020 uzayında çalışır; ton eğrileri, 8 bant HSL, 3 yollu renk düzenleme, yerel gradyan ve fırça maskeleri, yumuşak prova ve yüksek çözünürlüklü parçalı dışa aktarma desteği sunar. Orijinal kamera dosyaları korunurken düzenlemeler `.beam` yan dosyalarında tutulur. Ayrıntılar için [beaM. README](https://github.com/MOzcelik14/beaM/blob/master/README.tr.md) dosyasına bakın.
 
+<p align="center">
+  <img src="docs/assets/screenshots/beam-studio.png" alt="beaM. RAW fotoğraf stüdyosu" width="860" />
+</p>
+
 ### draM.
 
 **draM.**, aktif arayüz dilinden bağımsız olarak hem Türkçe hem İngilizce senaryo biçimlendirme kurallarına göre tasarlanmış, tamamen güvenli Rust (`#![forbid(unsafe_code)]`) ile yazılmış bir senaryo editörüdür. Canlı sayfa sonu hesaplama, ikili diyalog sütunları, indeks kartları (Beat Board), revizyon işaretleri, karakter ve mekân döküm raporları, Fountain/FDX/Fade In uyumu ve gömülü Courier Prime PDF çıktısı sunar. Projeler sürümlenmiş `.dram` ZIP arşivlerinde saklanır. Ayrıntılar için [draM. README](https://github.com/MOzcelik14/draM/blob/main/README.tr.md) dosyasına bakın.
 
+<p align="center">
+  <img src="docs/assets/screenshots/dram-studio.png" alt="draM. senaryo stüdyosu" width="860" />
+</p>
+
 ### jaM.
 
 **jaM.**, [LoopCraft](https://github.com/storytold/loopcraft) (`MIT OR Apache-2.0`) temel alınarak Rust, `wgpu` ve `egui` ile geliştirilmiş pattern tabanlı bir müzik prodüksiyon stüdyosu ve beatmaker uygulamasıdır. Step sequencer, piyano rulosu, ses esnetmeli ve ince ızgara hizalamalı oynatma listesi, mikser, kanal başına yönlendirmeli drum pad'ler, CLAP/VST3 eklenti desteği ve gömülü Türkçe/İngilizce arayüz sunar. Ayrıntılar için [jaM. README](https://github.com/MOzcelik14/jaM/blob/main/README.md) dosyasına bakın.
+
+<p align="center">
+  <img src="docs/assets/screenshots/jam-studio.png" alt="jaM. müzik prodüksiyon stüdyosu" width="860" />
+</p>
 
 ## Tasarım İlkeleri
 

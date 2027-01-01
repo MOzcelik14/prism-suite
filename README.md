@@ -53,31 +53,51 @@ Every application in the suite operates as a standalone native binary with direc
 
 | Application | Purpose | Status | Latest Release | Platform | Repository |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **triM.** | Non-linear video editor | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/triM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/triM/releases) | Linux, Windows | [MOzcelik14/triM](https://github.com/MOzcelik14/triM) |
-| **steM.** | Multi-track audio workstation and waveform editor | Active development | [![Release](https://img.shields.io/github/v/release/MOzcelik14/steM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/steM/releases) | Linux, Windows | [MOzcelik14/steM](https://github.com/MOzcelik14/steM) |
-| **beaM.** | Non-destructive RAW photo developer and catalog | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/beaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/beaM/releases) | Linux, Windows | [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM) |
+| **triM.** | Non-linear video editor | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/triM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/triM/releases) | Linux, macOS, Windows | [MOzcelik14/triM](https://github.com/MOzcelik14/triM) |
+| **steM.** | Multi-track audio workstation and waveform editor | Active development | [![Release](https://img.shields.io/github/v/release/MOzcelik14/steM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/steM/releases) | Linux, macOS, Windows | [MOzcelik14/steM](https://github.com/MOzcelik14/steM) |
+| **beaM.** | Non-destructive RAW photo developer and catalog | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/beaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/beaM/releases) | Linux, macOS, Windows | [MOzcelik14/beaM](https://github.com/MOzcelik14/beaM) |
 | **draM.** | Screenplay editor and PDF pagination tool | Stable | [![Release](https://img.shields.io/github/v/release/MOzcelik14/draM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/draM/releases) | Linux, macOS, Windows | [MOzcelik14/draM](https://github.com/MOzcelik14/draM) |
-| **jaM.** | Pattern-based music production studio and beatmaker | Active development | [![Release](https://img.shields.io/github/v/release/MOzcelik14/jaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/jaM/releases) | Linux, Windows | [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM) |
+| **jaM.** | Pattern-based music production studio and beatmaker | Active development | [![Release](https://img.shields.io/github/v/release/MOzcelik14/jaM?style=flat-square&color=2f3542)](https://github.com/MOzcelik14/jaM/releases) | Linux, macOS, Windows | [MOzcelik14/jaM](https://github.com/MOzcelik14/jaM) |
 
 ### triM.
 
 **triM.** is a local-first non-linear video editor combining an `egui` interface, an OpenGL 3.3 / GLES 3.0 framebuffer preview compositor with CPU fallback, and an FFmpeg-based decoding and export pipeline. It supports unlimited video and audio tracks, Lift/Gamma/Gain color wheels, `.cube` 3D LUTs, video scopes, multi-track 48 kHz audio mixing, subtitles, and EDL/FCPXML interchange. Project state is stored in atomic `.trim` JSON files. See the [triM. README](https://github.com/MOzcelik14/triM/blob/master/README.md) for full details.
 
+<p align="center">
+  <img src="docs/assets/screenshots/trim-workspace.png" alt="triM. video editor workspace" width="860" />
+</p>
+
 ### steM.
 
 **steM.** is a non-destructive multi-track digital audio workstation and sample-level waveform editor built in Rust with a lock-free `cpal` / `rtrb` audio engine. It provides up to 64 tracks, submix busses, auxiliary sends, real-time DSP chains, spectral repair and noise reduction, EBU R128 loudness metering, and multi-channel recording. Projects are stored in human-readable `.stem` RON files without modifying source audio on disk. See the [steM. README](https://github.com/MOzcelik14/steM/blob/master/README.md) for full details.
+
+<p align="center">
+  <img src="docs/assets/screenshots/stem-studio.png" alt="steM. audio workstation studio" width="860" />
+</p>
 
 ### beaM.
 
 **beaM.** is a non-destructive RAW photo developer and SQLite-backed local library manager built with `rawler`, `wgpu`, and `moxcms`. Image processing runs in 32-bit floating-point Linear Rec.2020 space across modular WGSL shaders, supporting tone curves, 8-band HSL, 3-way color grading, local gradient and brush masks, soft proofing, and tiled high-resolution export. Original camera files remain untouched while edits live in `.beam` sidecar files. See the [beaM. README](https://github.com/MOzcelik14/beaM/blob/master/README.md) for full details.
 
+<p align="center">
+  <img src="docs/assets/screenshots/beam-studio.png" alt="beaM. RAW photo studio" width="860" />
+</p>
+
 ### draM.
 
 **draM.** is a safe-Rust (`#![forbid(unsafe_code)]`) screenplay writing application designed around both Turkish and English screenplay formatting rules, decoupled from the active UI language. It features live page-break pagination, dual dialogue columns, an index card beat board, revision marks, character and location breakdown reports, Fountain/FDX/Fade In interchange, and embedded Courier Prime PDF export. Projects are saved in versioned `.dram` ZIP archives. See the [draM. README](https://github.com/MOzcelik14/draM/blob/main/README.md) for full details.
 
+<p align="center">
+  <img src="docs/assets/screenshots/dram-studio.png" alt="draM. screenplay studio" width="860" />
+</p>
+
 ### jaM.
 
 **jaM.** is a pattern-based music production studio and beatmaker built on [LoopCraft](https://github.com/storytold/loopcraft) (`MIT OR Apache-2.0`) in Rust with `wgpu` and `egui`. It includes a step sequencer, piano roll, playlist with audio stretching and fine snap-to-grid subdivisions, mixer, drum pads with per-pad mixer routing, CLAP/VST3 plugin hosting, and embedded English/Turkish localization. See the [jaM. README](https://github.com/MOzcelik14/jaM/blob/main/README.md) for full details.
+
+<p align="center">
+  <img src="docs/assets/screenshots/jam-studio.png" alt="jaM. music production studio" width="860" />
+</p>
 
 ## Design Principles
 
