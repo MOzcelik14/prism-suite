@@ -91,7 +91,7 @@ mod tests {
     #[test]
     fn test_embedded_catalog_loads_and_contains_all_apps() {
         let catalog = AppCatalog::load_embedded();
-        assert_eq!(catalog.apps.len(), 4);
+        assert_eq!(catalog.apps.len(), 5);
 
         let trim = catalog.get(AppId::Trim).expect("triM. must be in catalog");
         assert_eq!(trim.display_name, "triM.");
@@ -112,5 +112,10 @@ mod tests {
         assert_eq!(dram.display_name, "draM.");
         assert_eq!(dram.repository, "https://github.com/MOzcelik14/draM");
         assert_eq!(dram.default_branch, "main");
+
+        let jam = catalog.get(AppId::Jam).expect("jaM. must be in catalog");
+        assert_eq!(jam.display_name, "jaM.");
+        assert_eq!(jam.repository, "https://github.com/MOzcelik14/jaM");
+        assert_eq!(jam.default_branch, "main");
     }
 }

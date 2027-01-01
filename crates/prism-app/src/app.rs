@@ -925,7 +925,7 @@ impl eframe::App for PrismApp {
 
         // Lazy load authentic application icon textures
         if self.app_textures.is_empty() {
-            let app_icons: [(AppId, &str, &[u8]); 4] = [
+            let app_icons: [(AppId, &str, &[u8]); 5] = [
                 (
                     AppId::Trim,
                     "trim_icon",

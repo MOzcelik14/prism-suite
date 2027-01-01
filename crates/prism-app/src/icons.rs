@@ -32,6 +32,11 @@ pub fn draw_app_icon(painter: &Painter, rect: Rect, app_id: AppId) {
             Color32::from_rgb(245, 158, 11), // Amber 500
             Color32::from_rgb(245, 158, 11),
         ),
+        AppId::Jam => (
+            Color32::from_rgb(38, 20, 8),    // Dark Orange
+            Color32::from_rgb(255, 140, 42), // Orange Accent
+            Color32::from_rgb(255, 140, 42),
+        ),
     };
 
     // Draw background rounded rect
@@ -153,6 +158,24 @@ pub fn draw_app_icon(painter: &Painter, rect: Rect, app_id: AppId) {
                     Pos2::new(m_mid + size * 0.07_f32, y2),
                 ],
                 stroke,
+            );
+        }
+        AppId::Jam => {
+            // Simple music note motif
+            let head = Pos2::new(m_mid - size * 0.03_f32, m_top + m_height * 0.42_f32);
+            let stem_top = Pos2::new(head.x + size * 0.04_f32, m_top + m_height * 0.16_f32);
+            let stem_bot = Pos2::new(head.x + size * 0.04_f32, head.y);
+            painter.circle_filled(head, size * 0.045_f32, accent_color);
+            painter.line_segment(
+                [stem_bot, stem_top],
+                Stroke::new(size * 0.03_f32, accent_color),
+            );
+            painter.line_segment(
+                [
+                    stem_top,
+                    Pos2::new(stem_top.x + size * 0.08_f32, stem_top.y + size * 0.04_f32),
+                ],
+                Stroke::new(size * 0.03_f32, accent_color),
             );
         }
     }

@@ -234,6 +234,7 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
         AppId::Stem => ACCENT_EMERALD,
         AppId::Beam => ACCENT_VIOLET,
         AppId::Dram => ACCENT_AMBER,
+        AppId::Jam => Color32::from_rgb(255, 140, 42),
     };
 
     let card_resp = ui.allocate_ui(vec2(card_width, card_height), |ui| {
@@ -443,6 +444,10 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
                                 (AppId::Beam, _) => &["wgpu Vulkan", "Rec.2020", "RAW Engine"],
                                 (AppId::Dram, "tr") => &["Courier Prime", "PDF / FDX", "TR / EN"],
                                 (AppId::Dram, _) => &["Courier Prime", "PDF / FDX", "TR / EN"],
+                                (AppId::Jam, "tr") => {
+                                    &["Müzik Stüdyosu", "MIDI / Synth", "TR / EN"]
+                                }
+                                (AppId::Jam, _) => &["Music Studio", "MIDI / Synth", "TR / EN"],
                             };
 
                             for &chip in chips {
