@@ -106,6 +106,24 @@ pub fn validate_https_url(url: &str) -> Result<(), NetError> {
     Ok(())
 }
 
+/// Formats an error together with its causal source chain for actionable diagnostics.
+fn format_error_chain(err: &dyn std::error::Error) -> String {
+    let mut msg = err.to_string();
+    let mut source = err.source();
+    while let Some(s) = source {
+        let s_str = s.to_string();
+        if !msg.contains(&s_str) {
+            msg.push_str(": ");
+            msg.push_str(&s_str);
+        }
+        source = s.source();
+    }
+    msg
+}
+
+/// Maximum number of retry attempts for interrupted downloads.
+const DOWNLOAD_MAX_RETRIES: u32 = 3;
+
 /// Network client for fetching releases and update manifests.
 #[derive(Clone)]
 pub struct NetworkClient {
@@ -116,8 +134,8 @@ impl NetworkClient {
     pub fn new() -> Result<Self, NetError> {
         let client = reqwest::Client::builder()
             .https_only(true)
-            .connect_timeout(Duration::from_secs(15))
-            .timeout(Duration::from_secs(180))
+            .connect_timeout(Duration::from_secs(20))
+            .read_timeout(Duration::from_secs(60))
             .redirect(reqwest::redirect::Policy::limited(10))
             .user_agent(concat!(
                 "prisM-Suite/",
@@ -155,6 +173,7 @@ impl NetworkClient {
         let response = match self
             .client
             .get(&api_url)
+            .timeout(Duration::from_secs(30))
             .header("Accept", "application/vnd.github.v3+json")
             .send()
             .await
@@ -164,7 +183,7 @@ impl NetworkClient {
                 if let Some(cached) = ReleaseCache::get_by_key(cache_key, i64::MAX) {
                     return Ok(cached);
                 }
-                return Err(NetError::Offline(e.to_string()));
+                return Err(NetError::Offline(format_error_chain(&e)));
             }
         };
 
@@ -264,7 +283,8 @@ impl NetworkClient {
         Ok(Some(default_rel))
     }
 
-    /// Downloads a resource over HTTP with chunk streaming, progress callbacks, and cancellation support.
+    /// Downloads a resource over HTTP with chunk streaming, progress callbacks,
+    /// automatic retry/resume on transient errors, and cancellation support.
     pub async fn download_with_progress<F>(
         &self,
         url: &str,
@@ -281,60 +301,118 @@ impl NetworkClient {
         }
         validate_https_url(url)?;
 
-        let mut response = self
-            .client
-            .get(url)
-            .send()
-            .await
-            .map_err(|e| NetError::Offline(e.to_string()))?
-            .error_for_status()?;
-
-        let total_size = response.content_length();
-        if let Some(len) = total_size {
-            if len > MAX_DOWNLOAD_BYTES {
-                return Err(NetError::Offline(format!(
-                    "Remote file size ({len} bytes) exceeds maximum allowed limit ({MAX_DOWNLOAD_BYTES} bytes)"
-                )));
-            }
-        }
+        let mut buffer: Vec<u8> = Vec::new();
         let mut downloaded: u64 = 0;
-        let initial_cap = total_size.unwrap_or(1024 * 1024).min(64 * 1024 * 1024) as usize;
-        let mut buffer = Vec::with_capacity(initial_cap);
+        let mut total_size: Option<u64> = None;
+        let mut attempt: u32 = 0;
 
-        while let Some(chunk) = response
-            .chunk()
-            .await
-            .map_err(|e| NetError::Offline(e.to_string()))?
-        {
-            if let Some(ref cancel) = cancel_flag {
-                if cancel.load(Ordering::Relaxed) {
-                    return Err(NetError::Cancelled);
-                }
+        loop {
+            let mut req = self.client.get(url);
+            if downloaded > 0 {
+                req = req.header(reqwest::header::RANGE, format!("bytes={downloaded}-"));
             }
 
-            let next_len = downloaded.saturating_add(chunk.len() as u64);
-            if next_len > MAX_DOWNLOAD_BYTES {
-                return Err(NetError::Offline(format!(
-                    "Download exceeded maximum allowed limit ({MAX_DOWNLOAD_BYTES} bytes)"
-                )));
-            }
-            buffer.extend_from_slice(&chunk);
-            downloaded = next_len;
-
-            let progress = if let Some(total) = total_size {
-                if total > 0 {
-                    (downloaded as f32 / total as f32).min(1.0)
-                } else {
-                    0.0
+            let response = match req.send().await {
+                Ok(r) => r,
+                Err(e) => {
+                    if attempt < DOWNLOAD_MAX_RETRIES {
+                        attempt += 1;
+                        log::warn!(
+                            "Download connect attempt {attempt}/{DOWNLOAD_MAX_RETRIES} failed: {}",
+                            format_error_chain(&e)
+                        );
+                        tokio::time::sleep(Duration::from_millis(500 * u64::from(attempt))).await;
+                        continue;
+                    }
+                    return Err(NetError::Offline(format_error_chain(&e)));
                 }
-            } else {
-                0.0
             };
 
-            on_progress(downloaded, total_size, progress);
-        }
+            let status = response.status();
+            let mut response = if status == reqwest::StatusCode::PARTIAL_CONTENT {
+                // Server honored Range request; keep appending to `buffer`.
+                response
+            } else if status.is_success() {
+                // Fresh full response (200 OK); reset buffer if retrying.
+                buffer.clear();
+                downloaded = 0;
+                total_size = response.content_length();
+                if let Some(len) = total_size {
+                    if len > MAX_DOWNLOAD_BYTES {
+                        return Err(NetError::Offline(format!(
+                            "Remote file size ({len} bytes) exceeds maximum allowed limit ({MAX_DOWNLOAD_BYTES} bytes)"
+                        )));
+                    }
+                    let cap = len.min(64 * 1024 * 1024) as usize;
+                    if buffer.capacity() < cap {
+                        buffer.reserve(cap - buffer.capacity());
+                    }
+                }
+                response
+            } else {
+                response.error_for_status()?
+            };
 
-        Ok(buffer)
+            let mut stream_err: Option<reqwest::Error> = None;
+
+            loop {
+                match response.chunk().await {
+                    Ok(Some(chunk)) => {
+                        if let Some(ref cancel) = cancel_flag {
+                            if cancel.load(Ordering::Relaxed) {
+                                return Err(NetError::Cancelled);
+                            }
+                        }
+
+                        let next_len = downloaded.saturating_add(chunk.len() as u64);
+                        if next_len > MAX_DOWNLOAD_BYTES {
+                            return Err(NetError::Offline(format!(
+                                "Download exceeded maximum allowed limit ({MAX_DOWNLOAD_BYTES} bytes)"
+                            )));
+                        }
+                        buffer.extend_from_slice(&chunk);
+                        downloaded = next_len;
+
+                        let progress = if let Some(total) = total_size {
+                            if total > 0 {
+                                (downloaded as f32 / total as f32).min(1.0)
+                            } else {
+                                0.0
+                            }
+                        } else {
+                            0.0
+                        };
+
+                        on_progress(downloaded, total_size, progress);
+                    }
+                    Ok(None) => break,
+                    Err(e) => {
+                        stream_err = Some(e);
+                        break;
+                    }
+                }
+            }
+
+            if let Some(e) = stream_err {
+                if let Some(ref cancel) = cancel_flag {
+                    if cancel.load(Ordering::Relaxed) {
+                        return Err(NetError::Cancelled);
+                    }
+                }
+                if attempt < DOWNLOAD_MAX_RETRIES {
+                    attempt += 1;
+                    log::warn!(
+                        "Download interrupted at {downloaded} bytes (retry {attempt}/{DOWNLOAD_MAX_RETRIES}): {}",
+                        format_error_chain(&e)
+                    );
+                    tokio::time::sleep(Duration::from_millis(500 * u64::from(attempt))).await;
+                    continue;
+                }
+                return Err(NetError::Offline(format_error_chain(&e)));
+            }
+
+            return Ok(buffer);
+        }
     }
 
     /// Downloads text content (e.g. SHA256SUMS or SHA256SUMS.sig).
@@ -343,9 +421,10 @@ impl NetworkClient {
         let resp = self
             .client
             .get(url)
+            .timeout(Duration::from_secs(30))
             .send()
             .await
-            .map_err(|e| NetError::Offline(e.to_string()))?
+            .map_err(|e| NetError::Offline(format_error_chain(&e)))?
             .error_for_status()?;
         if let Some(len) = resp.content_length() {
             if len > MAX_TEXT_BYTES as u64 {
@@ -357,7 +436,7 @@ impl NetworkClient {
         let bytes = resp
             .bytes()
             .await
-            .map_err(|e| NetError::Offline(e.to_string()))?;
+            .map_err(|e| NetError::Offline(format_error_chain(&e)))?;
         if bytes.len() > MAX_TEXT_BYTES {
             return Err(NetError::Offline(format!(
                 "Manifest exceeded maximum allowed limit ({MAX_TEXT_BYTES} bytes)"
