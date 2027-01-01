@@ -122,7 +122,7 @@ mod tests {
     fn test_shared_preferences_serialization() {
         let mut prefs = SharedPreferences {
             language: "tr".to_string(),
-            launcher_version: "0.1.0".to_string(),
+            launcher_version: env!("CARGO_PKG_VERSION").to_string(),
             recent_projects: Vec::new(),
         };
         prefs.record_recent_project(AppId::Trim, PathBuf::from("/tmp/demo.trim"));
