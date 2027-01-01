@@ -338,6 +338,7 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
                                         AppId::Stem => app.i18n.text("category-stem"),
                                         AppId::Beam => app.i18n.text("category-beam"),
                                         AppId::Dram => app.i18n.text("category-dram"),
+                                        AppId::Jam => app.i18n.text("category-jam"),
                                     };
                                     egui::Frame::none()
                                         .fill(accent_col.linear_multiply(0.14))
@@ -362,6 +363,7 @@ fn render_app_card(app: &mut PrismApp, ui: &mut Ui, entry: &prism_core::AppEntry
                                     AppId::Stem => app.i18n.text("compare-stem"),
                                     AppId::Beam => app.i18n.text("compare-beam"),
                                     AppId::Dram => app.i18n.text("compare-dram"),
+                                    AppId::Jam => app.i18n.text("compare-jam"),
                                 };
                                 ui.label(RichText::new(comparison).size(11.0).color(TEXT_MUTED));
                             });

@@ -20,6 +20,9 @@ app-beam-runtime-notes = 64-bit çok çekirdekli işlemci ve Vulkan/DirectX 12/M
 app-dram-tagline = Türkçe ve İngilizce senaryo kurallarına tam uyumlu senaryo editörü
 app-dram-description = Otomatik senaryo biçimlendirme, Courier Prime gömülü PDF çıktısı, sahne gezgini ve Fountain/FDX/Fade In uyumu sunan odaklanmış senaryo yazım uygulaması.
 app-dram-runtime-notes = Bağımsız yerel uygulama; harici çalışma zamanı gerektirmez.
+app-jam-tagline = Pattern tabanlı müzik prodüksiyon stüdyosu ve beatmaker
+app-jam-description = Saf Rust ile geliştirilmiş FL Studio esintili hafif yerel DAW; yerleşik synth'ler, Piano Roll, Playlist, 16 kanallı Mikser, Otomasyon Klipleri ve çoklu format dışa aktarma.
+app-jam-runtime-notes = Bağımsız yerel uygulama; MP3/FLAC/Opus/M4A dışa aktarma için isteğe bağlı ffmpeg.
 
 # Actions
 action-launch = Başlat
@@ -135,12 +138,14 @@ compare-trim = Adobe Premiere Pro alternatifi
 compare-stem = Audacity ve Reaper alternatifi
 compare-beam = Adobe Lightroom alternatifi
 compare-dram = Final Draft ve Fade In alternatifi
+compare-jam = FL Studio alternatifi
 
 # Categories
 category-trim = Video Düzenleyici
 category-stem = Ses İstasyonu
 category-beam = RAW Fotoğraf Düzenleyici
 category-dram = Senaryo Editörü
+category-jam = Müzik Stüdyosu (DAW)
 
 # Status & Badges
 home-all-up-to-date = Tüm uygulamalar güncel

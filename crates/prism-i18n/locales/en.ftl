@@ -20,6 +20,9 @@ app-beam-runtime-notes = 64-bit multi-core CPU and modern GPU with Vulkan/Direct
 app-dram-tagline = Screenplay writing studio with Turkish & English formatting
 app-dram-description = Focused desktop screenwriting app with industry-standard formatting, Courier Prime PDF export, scene navigator, and Fountain/FDX/Fade In support.
 app-dram-runtime-notes = Standalone native binary; no external runtime dependencies required.
+app-jam-tagline = Pattern-based music production studio and beatmaker
+app-jam-description = Lightweight native DAW inspired by FL Studio built in pure Rust with procedural synths, Piano Roll, Playlist, 16-track Mixer, Automation Clips, and multi-format export.
+app-jam-runtime-notes = Standalone native binary; optional ffmpeg for MP3/FLAC/Opus/M4A export.
 
 # Actions
 action-launch = Launch
@@ -135,12 +138,14 @@ compare-trim = Adobe Premiere Pro alternative
 compare-stem = Audacity & Reaper alternative
 compare-beam = Adobe Lightroom alternative
 compare-dram = Final Draft & Fade In alternative
+compare-jam = FL Studio alternative
 
 # Categories
 category-trim = Video Editor
 category-stem = Audio Workstation
 category-beam = RAW Photo Editor
 category-dram = Screenplay Editor
+category-jam = Music Studio (DAW)
 
 # Status & Badges
 home-all-up-to-date = All apps are up to date
