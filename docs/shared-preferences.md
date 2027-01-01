@@ -5,8 +5,10 @@
 - **triM.** (video editor)
 - **steM.** (audio workstation)
 - **beaM.** (photo editor)
+- **draM.** (screenplay editor)
+- **jaM.** (pattern-based music production studio)
 
-When a user modifies a global suite setting (such as changing the active language between English and Türkçe in the launcher settings), the launcher updates a centralized, machine-readable preferences file.
+When a user modifies a global suite setting (such as changing the active language between English and Türkçe in the launcher settings) or opens a project file via the launcher/CLI (`prism launch <app> <file>`), the launcher updates a centralized, machine-readable preferences file.
 
 ---
 
@@ -14,7 +16,8 @@ When a user modifies a global suite setting (such as changing the active languag
 The file is located in the user's standard configuration directory:
 
 - **Linux**: `~/.config/prism/shared.ron`
-- **Windows**: `%APPDATA%\prism\shared.ron`
+- **macOS**: `~/Library/Application Support/com.prism.prism/shared.ron`
+- **Windows**: `%APPDATA%\prism\prism\config\shared.ron`
 
 ---
 
@@ -28,7 +31,17 @@ The file is encoded in **Rusty Object Notation (RON)** format.
     language: "tr",
 
     // Current version of the prisM. launcher that wrote the preferences
-    launcher_version: "0.1.0",
+    launcher_version: "2027.1.0",
+
+    // Recently opened projects across suite applications (newest first, capped at 20)
+    recent_projects: [
+        (
+            app_id: Jam,
+            path: "/home/user/Music/house-groove.jam",
+            name: "house-groove.jam",
+            last_opened_unix: 1798795964,
+        ),
+    ],
 )
 ```
 
@@ -36,13 +49,14 @@ The file is encoded in **Rusty Object Notation (RON)** format.
 | Field | Type | Description |
 |---|---|---|
 | `language` | `String` | Two-letter lowercase language code (`"en"`, `"tr"`). Child apps can inspect this field on startup to align their UI language with the suite. |
-| `launcher_version` | `String` | Semantic version string of the launcher application. |
+| `launcher_version` | `String` | CalVer/SemVer version string of the launcher application. |
+| `recent_projects` | `Vec<RecentProject>` | Optional (`#[serde(default)]`) list of recently opened projects across the suite (`app_id`, `path`, `name`, `last_opened_unix`). |
 
 ---
 
 ## Child Application Integration Guidelines
 
-Each application (`triM.`, `steM.`, `beaM.`) can optionally read this file during initialization before falling back to system locale:
+Each application (`triM.`, `steM.`, `beaM.`, `draM.`, `jaM.`) can optionally read this file during initialization before falling back to system locale:
 
 ```rust
 use serde::Deserialize;

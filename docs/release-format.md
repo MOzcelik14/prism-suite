@@ -1,7 +1,7 @@
 # prisM. Suite — Release Package & Update Format Specification
 
 ## 1. Overview
-The **prisM. Suite** launcher distributes, installs, updates, and rolls back creative applications (**triM.**, **steM.**, **beaM.**) using cryptographically signed, reproducible release bundles published via GitHub Releases.
+The **prisM. Suite** launcher distributes, installs, updates, and rolls back creative applications (**triM.**, **steM.**, **beaM.**, **draM.**, **jaM.**) using verified release bundles published via GitHub Releases.
 
 This specification describes the archive packaging structure, checksum manifests, Ed25519 digital signatures, manifest schemas, and local directory layouts.
 
@@ -16,22 +16,27 @@ Release packages follow a strict artifact naming pattern:
 ```
 
 ### Parameters:
-- `<app_id>`: `trim`, `stem`, `beam` (all lowercase, no dots)
-- `<version>`: Semantic Versioning without leading `v` (e.g., `0.1.0`, `1.2.3-rc.1`)
+- `<app_id>`: `trim`, `stem`, `beam`, `dram`, `jam` (all lowercase, no dots)
+- `<version>`: CalVer/SemVer without leading `v` (e.g., `2027.1.0`, `1.2.3-rc.1`)
 - `<target_os>`:
-  - `linux`: GNU/Linux (glibc / musl standard binaries)
-  - `windows`: Microsoft Windows
+  - `linux`: GNU/Linux (`.tar.gz` for launcher self-update/install, plus `.deb`, `.rpm`, `.AppImage`)
+  - `macos`: Apple macOS (`.tar.gz` and `.dmg`)
+  - `windows`: Microsoft Windows (`.zip`)
 - `<target_arch>`:
-  - `x86_64`: 64-bit x86 architecture
-  - `aarch64`: 64-bit ARM architecture
+  - `x86_64`: 64-bit x86 architecture (Linux, Windows)
+  - `arm64` / `aarch64`: 64-bit ARM architecture (macOS Apple Silicon)
 - `<extension>`:
-  - `.tar.gz`: Standard archive format for Linux
+  - `.tar.gz`: Standard archive format for Linux and macOS launcher updates
   - `.zip`: Standard archive format for Windows
+  - `.dmg`: Drag-and-drop disk image for macOS
+  - `.deb`, `.rpm`, `.AppImage`: Native Linux distribution packages
 
 ### Examples:
-- `trim-0.1.0-linux-x86_64.tar.gz`
-- `stem-0.1.0-linux-x86_64.tar.gz`
-- `beam-0.1.0-windows-x86_64.zip`
+- `trim-2027.1.0-linux-x86_64.tar.gz`
+- `stem-2027.1.0-linux-x86_64.tar.gz`
+- `beam-2027.1.0-windows-x86_64.zip`
+- `dram-2027.1.0-macos-arm64.dmg`
+- `jam-2027.1.0-linux-x86_64.tar.gz`
 
 ---
 
@@ -135,6 +140,7 @@ trusted comment: timestamp:1793262000
 
 Applications are installed in dedicated directories inside the platform application data store:
 - **Linux**: `~/.local/share/prism-suite/apps/<app_id>/`
+- **macOS**: `~/Library/Application Support/com.prism.prism-suite/apps/<app_id>/`
 - **Windows**: `%LOCALAPPDATA%\prism-suite\apps\<app_id>\`
 
 ### Directory Layout:

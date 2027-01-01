@@ -65,6 +65,7 @@ jobs:
           stem_rel = fetch_latest("steM")
           beam_rel = fetch_latest("beaM")
           dram_rel = fetch_latest("draM")
+          jam_rel = fetch_latest("jaM")
 
           with open("docs/versions.json", "r", encoding="utf-8") as f:
               data = json.load(f)
@@ -87,6 +88,8 @@ jobs:
               data["beam"] = fmt_ver(beam_rel.get("tag_name") or beam_rel.get("name"))
           if dram_rel and (dram_rel.get("tag_name") or dram_rel.get("name")):
               data["dram"] = fmt_ver(dram_rel.get("tag_name") or dram_rel.get("name"))
+          if jam_rel and (jam_rel.get("tag_name") or jam_rel.get("name")):
+              data["jam"] = fmt_ver(jam_rel.get("tag_name") or jam_rel.get("name"))
 
           with open("docs/versions.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2)
@@ -99,6 +102,7 @@ jobs:
           html = re.sub(r'(<span class="app-version-tag stem-ver">)[^<]+(</span>)', rf'\g<1>{data["stem"]}\2', html)
           html = re.sub(r'(<span class="app-version-tag beam-ver">)[^<]+(</span>)', rf'\g<1>{data["beam"]}\2', html)
           html = re.sub(r'(<span class="app-version-tag dram-ver">)[^<]+(</span>)', rf'\g<1>{data["dram"]}\2', html)
+          html = re.sub(r'(<span class="app-version-tag jam-ver">)[^<]+(</span>)', rf'\g<1>{data["jam"]}\2', html)
           html = re.sub(r'(<span class="prism-ver">)[^<]+(</span>)', rf'\g<1>{data["prism_suite"]["version"]}\2', html)
 
           with open("docs/index.html", "w", encoding="utf-8") as f:

@@ -116,7 +116,11 @@
         </button>
         <button type="button" class="showcase-tab" data-showcase="dram" onclick="switchShowcase('dram', this)">
           <span>draM.</span>
-          <span class="dram-ver" style="opacity:0.75;font-family:var(--font-mono);font-size:0.78rem;">v1.0.0</span>
+          <span class="dram-ver" style="opacity:0.75;font-family:var(--font-mono);font-size:0.78rem;">v2027.1.0</span>
+        </button>
+        <button type="button" class="showcase-tab" data-showcase="jam" onclick="switchShowcase('jam', this)">
+          <span>jaM.</span>
+          <span class="jam-ver" style="opacity:0.75;font-family:var(--font-mono);font-size:0.78rem;">v2027.1.0</span>
         </button>
       </div>
 
@@ -143,6 +147,9 @@
             </div>
             <div class="showcase-panel" id="panel-dram">
               <img src="assets/screenshots/dram-studio.png" alt="draM. senaryo editörü" loading="lazy" />
+            </div>
+            <div class="showcase-panel" id="panel-jam">
+              <img src="assets/screenshots/jam-studio.png" alt="jaM. müzik prodüksiyon stüdyosu" loading="lazy" />
             </div>
           </div>
 
@@ -390,6 +397,51 @@
             </a>
           </div>
         </article>
+
+        <!-- jaM. -->
+        <article class="app-card card-music reveal">
+          <div class="app-card-shot" onclick="focusShowcase('jam')">
+            <img src="assets/screenshots/jam-studio.png" alt="jaM. ekran görüntüsü" loading="lazy" />
+          </div>
+
+          <div class="app-card-header">
+            <div class="app-icon-wrapper">
+              <img src="assets/apps/jam.png" alt="jaM." class="app-icon" />
+            </div>
+            <span class="app-badge badge-music" data-i18n="badge-music">Müzik</span>
+          </div>
+
+          <div class="app-card-name-row">
+            <h3 class="app-card-name">jaM.</h3>
+            <span class="app-version-tag jam-ver">v2027.1.0</span>
+          </div>
+          <div class="app-card-tagline" data-i18n="jam-tagline">
+            FL Studio'dan ilham alan, sıfırdan saf Rust ile yazılmış hafif ve yerel müzik stüdyosu
+          </div>
+
+          <ul class="app-features">
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="jam-feat-1">Pattern tabanlı beatmaker ve hızlı yerel ses motoru (cpal / ringbuf)</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="jam-feat-2">House, Lo-Fi, Trap, Synthwave ve DnB dahil 5 hazır demo projesi</span>
+            </li>
+            <li>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span data-i18n="jam-feat-3">Electron ve telemetri olmadan gömülü Türkçe / İngilizce arayüz</span>
+            </li>
+          </ul>
+
+          <div class="app-card-footer">
+            <span style="font-size: 0.8rem; color: var(--text-dim);" data-i18n="status-active">Aktif Geliştirme</span>
+            <a href="https://github.com/MOzcelik14/jaM" target="_blank" rel="noopener" class="app-repo-link">
+              <span data-i18n="link-repo">İncele</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -596,6 +648,7 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
             <li><a href="https://github.com/MOzcelik14/steM" target="_blank" rel="noopener">steM. (Ses)</a></li>
             <li><a href="https://github.com/MOzcelik14/beaM" target="_blank" rel="noopener">beaM. (Fotoğraf)</a></li>
             <li><a href="https://github.com/MOzcelik14/draM" target="_blank" rel="noopener">draM. (Senaryo)</a></li>
+            <li><a href="https://github.com/MOzcelik14/jaM" target="_blank" rel="noopener">jaM. (Müzik Stüdyosu)</a></li>
           </ul>
         </div>
 
@@ -636,6 +689,7 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
         'caption-stem': 'Tahribatsız çok kanallı ses düzenleme, spektral analiz ve gerçek zamanlı efektler.',
         'caption-beam': 'Tahribatsız RAW fotoğraf geliştirme, ton eğrisi, 8 bant HSL ve yerel kütüphane yönetimi.',
         'caption-dram': 'Türkçe ve İngilizce senaryo kurallarına uygun yazım, Courier Prime PDF çıktısı ve sahne gezgini.',
+        'caption-jam': 'FL Studio\'dan ilham alan, sıfırdan saf Rust ile yazılmış hafif müzik prodüksiyon stüdyosu ve hazır demo projeleri.',
         'link-explore': 'Detayları Gör',
         'apps-section-title': 'Ekosistemdeki Tüm Uygulamalar',
         'apps-section-desc': 'Her uygulama bilgisayarınızda doğrudan ve bağımsız çalışır. Başlatıcı ve tüm yaratıcı araçları aşağıda inceleyebilirsiniz.',
@@ -664,6 +718,11 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
         'dram-feat-1': 'Sahne başlığı, diyalog ve aksiyon elemanları arasında otomatik geçiş',
         'dram-feat-2': 'Courier Prime gömülü baskıya hazır PDF çıktısı ve doğrudan yazdırma',
         'dram-feat-3': 'Fountain, Final Draft (.fdx) ve Fade In formatlarıyla tam uyum',
+        'badge-music': 'Müzik',
+        'jam-tagline': 'FL Studio\'dan ilham alan, sıfırdan saf Rust ile yazılmış hafif ve yerel müzik stüdyosu',
+        'jam-feat-1': 'Pattern tabanlı beatmaker ve hızlı yerel ses motoru (cpal / ringbuf)',
+        'jam-feat-2': 'House, Lo-Fi, Trap, Synthwave ve DnB dahil 5 hazır demo projesi',
+        'jam-feat-3': 'Electron ve telemetri olmadan gömülü Türkçe / İngilizce arayüz',
         'status-stable': 'Kararlı Sürüm',
         'status-active': 'Aktif Geliştirme',
         'link-repo': 'İncele',
@@ -722,6 +781,7 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
         'caption-stem': 'Non-destructive multi-track audio editing, spectral analysis, and real-time effects.',
         'caption-beam': 'Non-destructive RAW photo editing, tone curves, 8-band HSL, and local library management.',
         'caption-dram': 'Screenplay writing with Turkish & English rules, Courier Prime PDF export, and scene navigator.',
+        'caption-jam': 'Lightweight, native music production studio inspired by FL Studio and built from scratch in pure Rust.',
         'link-explore': 'Explore Details',
         'apps-section-title': 'Every Application in the Suite',
         'apps-section-desc': 'Each application runs natively and independently on your machine. Explore the launcher and all creative tools below.',
@@ -750,6 +810,11 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
         'dram-feat-1': 'Seamless element flow across scene headings, dialogue, and action',
         'dram-feat-2': 'Print-ready PDF export with embedded Courier Prime and direct printing',
         'dram-feat-3': 'Full import/export compatibility with Fountain, Final Draft (.fdx), and Fade In',
+        'badge-music': 'Music',
+        'jam-tagline': 'Lightweight, native music studio inspired by FL Studio and built from scratch in pure Rust',
+        'jam-feat-1': 'Pattern-based beatmaker with fast native audio engine (cpal / ringbuf)',
+        'jam-feat-2': '5 built-in demo projects: House, Lo-Fi, Trap, Synthwave, and DnB',
+        'jam-feat-3': 'Zero Electron or telemetry, with embedded English / Turkish UI',
         'status-stable': 'Stable',
         'status-active': 'Active Development',
         'link-repo': 'Explore',
@@ -797,7 +862,8 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
       trim: { title: 'triM. — Video Studio', captionKey: 'caption-trim', url: 'https://github.com/MOzcelik14/triM' },
       stem: { title: 'steM. — Audio Workstation', captionKey: 'caption-stem', url: 'https://github.com/MOzcelik14/steM' },
       beam: { title: 'beaM. — RAW Photo Studio', captionKey: 'caption-beam', url: 'https://github.com/MOzcelik14/beaM' },
-      dram: { title: 'draM. — Screenplay Editor', captionKey: 'caption-dram', url: 'https://github.com/MOzcelik14/draM' }
+      dram: { title: 'draM. — Screenplay Editor', captionKey: 'caption-dram', url: 'https://github.com/MOzcelik14/draM' },
+      jam: { title: 'jaM. — Music Studio', captionKey: 'caption-jam', url: 'https://github.com/MOzcelik14/jaM' }
     };
 
     function switchShowcase(key, btn) {
@@ -950,6 +1016,8 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
         if (b) setVersionIfNewer('.beam-ver', b);
         const d = localStorage.getItem('prism_dram_ver');
         if (d) setVersionIfNewer('.dram-ver', d);
+        const j = localStorage.getItem('prism_jam_ver');
+        if (j) setVersionIfNewer('.jam-ver', j);
         const p = localStorage.getItem('prism_suite_ver');
         if (p) setVersionIfNewer('.prism-ver', p);
       } catch (e) {}
@@ -964,6 +1032,7 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
           if (m.stem) setVersionIfNewer('.stem-ver', m.stem, 'prism_stem_ver');
           if (m.beam) setVersionIfNewer('.beam-ver', m.beam, 'prism_beam_ver');
           if (m.dram) setVersionIfNewer('.dram-ver', m.dram, 'prism_dram_ver');
+          if (m.jam) setVersionIfNewer('.jam-ver', m.jam, 'prism_jam_ver');
           if (m.prism_suite) {
             if (m.prism_suite.version) setVersionIfNewer('.prism-ver', m.prism_suite.version, 'prism_suite_ver');
             applySuiteLinks(m.prism_suite);
@@ -1005,6 +1074,14 @@ Expand-Archive -Path "prism.zip" -DestinationPath "$env:LOCALAPPDATA\Programs\pr
         .then(d => {
           if (d && (d.tag_name || d.name)) {
             setVersionIfNewer('.dram-ver', d.tag_name || d.name, 'prism_dram_ver');
+          }
+        }).catch(() => {});
+
+      fetch('https://api.github.com/repos/MOzcelik14/jaM/releases/latest', fetchOpts)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && (d.tag_name || d.name)) {
+            setVersionIfNewer('.jam-ver', d.tag_name || d.name, 'prism_jam_ver');
           }
         }).catch(() => {});
 
