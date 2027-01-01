@@ -2,6 +2,17 @@
 
 All notable changes to **prisM. Suite** are documented in this file.
 
+## [v2027.1.0] - 2027-01-01
+
+### Added
+- Completed `jaM.` music studio integration across `prism-app` (`app_icons`, vector icon motif, accent color, bilingual capability chips) and updated the embedded catalog test for all 5 applications.
+
+### Security
+- Enforced `SHA256SUMS` verification during launcher self-updates instead of discarding checksum mismatches.
+
+### Fixed
+- Fixed `app_icons` array length mismatch and removed unused `log` dependencies / `ACCENT_ROSE` constant so CI passes cleanly.
+
 ## [v2026.12.2] - 2026-12-19
 
 ### Fixed

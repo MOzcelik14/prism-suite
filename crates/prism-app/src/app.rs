@@ -311,11 +311,16 @@ impl PrismApp {
                     .await
                 {
                     if let Ok(sums_str) = std::str::from_utf8(&sums_bytes) {
-                        let _ = prism_net::verify_sha256sums(
+                        if let Err(e) = prism_net::verify_sha256sums(
                             &release.asset_filename,
                             &archive_bytes,
                             sums_str,
-                        );
+                        ) {
+                            let _ = tx.send(AppEvent::LauncherUpdateFailed {
+                                error: format!("Self-update checksum verification failed: {}", e),
+                            });
+                            return;
+                        }
                     }
                 }
             }
