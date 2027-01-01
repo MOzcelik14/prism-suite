@@ -164,6 +164,104 @@ fn extract_version_from_filename(
     None
 }
 
+/// Returns true when a GitHub release body is empty or only contains an auto-generated
+/// `Full Changelog: https://...` link line without actual release notes.
+pub fn needs_changelog_fetch(body: &str) -> bool {
+    let meaningful_lines = body
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .filter(|line| {
+            let lower = line.to_ascii_lowercase();
+            !(lower.starts_with("**full changelog**:") || lower.starts_with("full changelog:"))
+        })
+        .count();
+    meaningful_lines == 0
+}
+
+/// Extracts the Markdown section for a specific version (e.g. `"2027.1.0"` or `"v2027.1.0"`)
+/// from a Keep-a-Changelog style `CHANGELOG.md`.
+pub fn extract_changelog_section(changelog_md: &str, version_str: &str) -> Option<String> {
+    let target = version_str
+        .trim()
+        .strip_prefix('v')
+        .unwrap_or(version_str.trim());
+    if target.is_empty() {
+        return None;
+    }
+
+    let mut capturing = false;
+    let mut lines = Vec::new();
+
+    for line in changelog_md.lines() {
+        let trimmed = line.trim();
+        if let Some(rest) = trimmed.strip_prefix("## ") {
+            if capturing {
+                break;
+            }
+            let heading = rest.trim();
+            let heading_ver = heading
+                .strip_prefix('[')
+                .and_then(|s| s.split(']').next())
+                .unwrap_or_else(|| heading.split_whitespace().next().unwrap_or(""));
+            let normalized = heading_ver
+                .trim()
+                .strip_prefix('v')
+                .unwrap_or(heading_ver.trim());
+            if normalized.eq_ignore_ascii_case(target) {
+                capturing = true;
+            }
+        } else if capturing {
+            lines.push(line);
+        }
+    }
+
+    let section = lines.join("\n").trim().to_string();
+    if section.is_empty() {
+        None
+    } else {
+        Some(section)
+    }
+}
+
+/// Extracts `(owner, repo, base, head)` from a GitHub compare URL inside a release body.
+pub fn parse_compare_url(body: &str) -> Option<(String, String, String, String)> {
+    let start = body.find("https://github.com/")?;
+    let url = body[start..]
+        .split_whitespace()
+        .next()?
+        .trim_end_matches([')', ']', '.', ',']);
+    let stripped = url.strip_prefix("https://github.com/")?;
+    let mut parts = stripped.split('/');
+    let owner = parts.next()?.to_string();
+    let repo = parts.next()?.to_string();
+    if parts.next()? != "compare" {
+        return None;
+    }
+    let range = parts.next()?;
+    let (base, head) = range.split_once("...")?;
+    if base.is_empty() || head.is_empty() {
+        return None;
+    }
+    Some((owner, repo, base.to_string(), head.to_string()))
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CompareResponse {
+    #[serde(default)]
+    pub commits: Vec<CompareCommit>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CompareCommit {
+    pub commit: CompareCommitMeta,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct CompareCommitMeta {
+    pub message: String,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -342,5 +440,45 @@ mod tests {
         assert_eq!(win_rel.version, Version::parse("1.2.0").unwrap());
         assert_eq!(win_rel.asset_filename, "triM-1.2.0-windows-x86_64.zip");
         assert!(win_rel.checksums_url.is_some());
+    }
+
+    #[test]
+    fn test_needs_changelog_fetch() {
+        assert!(needs_changelog_fetch(""));
+        assert!(needs_changelog_fetch(
+            "**Full Changelog**: https://github.com/MOzcelik14/triM/compare/v2026.12.4...v2027.1.0"
+        ));
+        assert!(needs_changelog_fetch(
+            "Full Changelog: https://github.com/MOzcelik14/beaM/compare/v2026.12.2...v2027.1.0\n"
+        ));
+        assert!(!needs_changelog_fetch(
+            "## What's Changed\n- Fixed bug\n\n**Full Changelog**: https://github.com/MOzcelik14/steM/compare/v1...v2"
+        ));
+    }
+
+    #[test]
+    fn test_extract_changelog_section() {
+        let md = "# Changelog\n\n## [v2027.1.0] - 2027-01-01\n\n### Added\n- New feature\n\n## [v2026.12.2] - 2026-12-19\n- Old item\n";
+        let sec = extract_changelog_section(md, "2027.1.0").unwrap();
+        assert!(sec.contains("### Added"));
+        assert!(sec.contains("- New feature"));
+        assert!(!sec.contains("Old item"));
+        assert!(extract_changelog_section(md, "9999.0.0").is_none());
+    }
+
+    #[test]
+    fn test_parse_compare_url() {
+        let body =
+            "**Full Changelog**: https://github.com/MOzcelik14/triM/compare/v2026.12.4...v2027.1.0";
+        assert_eq!(
+            parse_compare_url(body),
+            Some((
+                "MOzcelik14".to_string(),
+                "triM".to_string(),
+                "v2026.12.4".to_string(),
+                "v2027.1.0".to_string(),
+            ))
+        );
+        assert_eq!(parse_compare_url("no link here"), None);
     }
 }

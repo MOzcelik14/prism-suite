@@ -19,8 +19,9 @@ use thiserror::Error;
 
 pub use cache::ReleaseCache;
 pub use github::{
-    find_newest_compatible_release, find_newest_compatible_release_for_name, parse_version,
-    GitHubAsset, GitHubRelease,
+    extract_changelog_section, find_newest_compatible_release,
+    find_newest_compatible_release_for_name, needs_changelog_fetch, parse_compare_url,
+    parse_version, GitHubAsset, GitHubRelease,
 };
 pub use verify::{parse_signature_bytes, verify_ed25519_signature, verify_sha256sums};
 
@@ -233,9 +234,13 @@ impl NetworkClient {
             .await?;
         let os = TargetOs::current();
         let arch = TargetArch::current();
-        Ok(find_newest_compatible_release_for_name(
-            &releases, "prism", os, arch, channel,
-        ))
+        let mut found =
+            find_newest_compatible_release_for_name(&releases, "prism", os, arch, channel);
+        if let Some(ref mut rel) = found {
+            self.enrich_release_notes(prism_core::branding::LAUNCHER_REPO_URL, rel)
+                .await;
+        }
+        Ok(found)
     }
 
     /// Discovers the newest compatible release for an app given current OS and CPU arch.
@@ -250,7 +255,9 @@ impl NetworkClient {
             .await?;
         let os = TargetOs::current();
         let arch = TargetArch::current();
-        if let Some(rel) = find_newest_compatible_release(&releases, app.id, os, arch, channel) {
+        if let Some(mut rel) = find_newest_compatible_release(&releases, app.id, os, arch, channel)
+        {
+            self.enrich_release_notes(&app.repository, &mut rel).await;
             return Ok(Some(rel));
         }
 
@@ -281,6 +288,67 @@ impl NetworkClient {
         };
 
         Ok(Some(default_rel))
+    }
+
+    /// Replaces empty or link-only GitHub release bodies with the actual version section
+    /// from the repository's `CHANGELOG.md`, falling back to commit summaries from the
+    /// GitHub compare API when no matching `CHANGELOG.md` entry is found.
+    pub async fn enrich_release_notes(&self, repository_url: &str, release: &mut ReleaseInfo) {
+        if !needs_changelog_fetch(&release.release_notes) {
+            return;
+        }
+        let Some((owner, repo)) = extract_owner_and_repo(repository_url) else {
+            return;
+        };
+        let ver_str = release.version.to_string();
+
+        // 1. Try CHANGELOG.md from the release tag, then default branches.
+        let candidates = [release.tag_name.as_str(), "main", "master"];
+        for git_ref in candidates {
+            let url =
+                format!("https://raw.githubusercontent.com/{owner}/{repo}/{git_ref}/CHANGELOG.md");
+            if let Ok(md) = self.fetch_text(&url).await {
+                if let Some(section) = extract_changelog_section(&md, &ver_str) {
+                    release.release_notes = section;
+                    return;
+                }
+            }
+        }
+
+        // 2. Fallback: fetch commit subjects from the GitHub compare API.
+        if let Some((c_owner, c_repo, base, head)) = parse_compare_url(&release.release_notes) {
+            let compare_url =
+                format!("https://api.github.com/repos/{c_owner}/{c_repo}/compare/{base}...{head}");
+            if let Ok(resp) = self
+                .client
+                .get(&compare_url)
+                .timeout(Duration::from_secs(15))
+                .header("Accept", "application/vnd.github.v3+json")
+                .send()
+                .await
+            {
+                if resp.status().is_success() {
+                    if let Ok(compare) = resp.json::<github::CompareResponse>().await {
+                        let bullets: Vec<String> = compare
+                            .commits
+                            .iter()
+                            .rev()
+                            .take(15)
+                            .filter_map(|c| {
+                                c.commit
+                                    .message
+                                    .lines()
+                                    .next()
+                                    .map(|line| format!("- {}", line.trim()))
+                            })
+                            .collect();
+                        if !bullets.is_empty() {
+                            release.release_notes = bullets.join("\n");
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /// Downloads a resource over HTTP with chunk streaming, progress callbacks,
