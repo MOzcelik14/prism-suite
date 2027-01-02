@@ -12,9 +12,9 @@
     "win_url": "https://github.com/MOzcelik14/prism-suite/releases/download/v2027.1.1/prism-2027.1.1-windows-x86_64.zip",
     "win_name": "prism-2027.1.1-windows-x86_64.zip"
   },
-  "trim": "v2027.1.0",
+  "trim": "v2027.1.1",
   "stem": "v2027.1.0",
-  "beam": "v2027.1.1",
+  "beam": "v2027.1.0",
   "dram": "v2027.1.3",
   "jam": "v2027.1.0"
 }
